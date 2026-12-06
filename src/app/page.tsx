@@ -3,7 +3,6 @@ import { ArrowUpRight, ArrowRight, Phone } from "lucide-react";
 
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import ShowroomSection from "@/components/ShowroomSection";
 import PCBuilderSection from "@/components/PCBuilderSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -22,13 +21,10 @@ export default function Home() {
         {/* ========================================================================= */}
         <Hero />
 
-        {/* ========================================================================= */}
-        {/* SEÇÃO 01 — SHOWROOM DIGITAL DE COMPUTADORES À PRONTA-ENTREGA              */}
-        {/* ========================================================================= */}
-        <ShowroomSection />
+        {/* Showroom da home desativado — vitrine dedicada agora em /pcgamer */}
 
         {/* ========================================================================= */}
-        {/* SEÇÃO 02 — PC BUILDER EM CONSOLE DE 4 ABAS COMPACTAS                      */}
+        {/* SEÇÃO 01 — PC BUILDER EM CONSOLE DE 4 ABAS COMPACTAS                      */}
         {/* ========================================================================= */}
         <PCBuilderSection />
 

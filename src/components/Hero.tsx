@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import HeroOSTrack from "@/components/HeroOSTrack";
 import { brand } from "@/lib/brand";
 import { trackWhatsAppClick } from "@/lib/gtag";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 
 export default function Hero() {
   const handleWhatsAppClick = () => {
@@ -38,13 +39,13 @@ export default function Hero() {
 
             {/* CTAs Mobile-First: Principal 100% + 2 Secundários Lado a Lado no Celular */}
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
-              <a
-                href="#showroom"
+              <Link
+                href="/pcgamer"
                 className="w-full sm:w-auto bg-white hover:bg-zinc-200 text-black font-mono font-bold uppercase tracking-wider py-3.5 px-6 text-xs flex items-center justify-center gap-2 transition-colors min-h-[46px]"
               >
-                <span>Ver Showroom PC</span>
-                <ArrowDown className="w-4 h-4 shrink-0" />
-              </a>
+                <span>Ver PCs Gamer</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
 
               <div className="grid grid-cols-2 sm:flex gap-2.5 sm:gap-3">
                 <a
@@ -56,7 +57,7 @@ export default function Hero() {
                 </a>
 
                 <a
-                  href={`https://wa.me/55${brand.whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Cyber%20Inform%C3%A1tica%20e%20gostaria%20de%20um%20or%C3%A7amento.`}
+                  href={`https://wa.me/${brand.whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Cyber%20Inform%C3%A1tica%20e%20gostaria%20de%20um%20or%C3%A7amento.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleWhatsAppClick}
@@ -74,8 +75,8 @@ export default function Hero() {
             <HeroOSTrack />
 
             <div className="divide-y divide-zinc-800 border-y border-zinc-800">
-              <a
-                href="#showroom"
+              <Link
+                href="/pcgamer"
                 className="py-3 flex items-center justify-between gap-3 group hover:bg-zinc-900/50 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -84,17 +85,17 @@ export default function Hero() {
                   </span>
                   <div className="min-w-0">
                     <strong className="text-xs sm:text-sm font-bold text-white block truncate">
-                      Showroom Pronta-Entrega & PC Builder
+                      Vitrine PC Gamer Pronta-Entrega
                     </strong>
                     <span className="text-[11px] sm:text-xs text-zinc-400 block truncate">
-                      PC Gamer, Workstation e Office prontos ou sob medida
+                      Setups montados na loja para testar ligado e levar hoje
                     </span>
                   </div>
                 </div>
                 <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-white text-black shrink-0">
-                  Térreo
+                  /pcgamer →
                 </span>
-              </a>
+              </Link>
 
               <a
                 href="#servicos"

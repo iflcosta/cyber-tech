@@ -72,8 +72,8 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link href="/#showroom" className="text-zinc-300 hover:text-white transition-colors">
-                  Showroom de PCs à Pronta-Entrega
+                <Link href="/pcgamer" className="text-white font-semibold hover:underline transition-colors">
+                  PC Gamer à Pronta-Entrega (/pcgamer)
                 </Link>
               </li>
               <li>

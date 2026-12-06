@@ -1,0 +1,255 @@
+import { createClient } from "@supabase/supabase-js";
+
+export const PCGAMER_PROMO_CODE = "CYBER-FPS";
+
+export interface ShowroomPC {
+  id: string;
+  sku: string;
+  slug: string;
+  tier: "gamer" | "workstation" | "office";
+  tierLabel: string;
+  badge: string;
+  name: string;
+  subtitle: string;
+  cpu: string;
+  gpu: string;
+  ram: string;
+  storage: string;
+  motherboard: string | null;
+  psuCase: string;
+  fpsSummary: string | null;
+  runsTags: string[];
+  imageUrl: string | null;
+  priceCash: number | null;
+  priceInstallment: string | null;
+  inStockQty: number;
+  whatsappOverride: string | null;
+  fromErp: boolean;
+}
+
+export interface RawStockRow {
+  id: string;
+  internal_sku?: string | null;
+  name?: string | null;
+  category?: string | null;
+  brand?: string | null;
+  model?: string | null;
+  unit_price?: number | string | null;
+  current_stock?: number | string | null;
+  active?: boolean | null;
+  notes?: string | null;
+  image_url?: string | null;
+}
+
+export function slugifySku(raw: string): string {
+  return raw
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function sanitizePhone(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length < 10) return null;
+  if (digits.startsWith("55") && digits.length >= 12) return digits;
+  if (digits.length === 10 || digits.length === 11) return `55${digits}`;
+  return digits;
+}
+
+export function formatBRL(val: number): string {
+  return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+export function parseErpStockToShowroom(item: RawStockRow): ShowroomPC {
+  const rawNotes = String(item.notes || "");
+  const extractField = (key: string, fallback: string) => {
+    const regex = new RegExp(`(?:^|[\\n|])\\s*${key}\\s*:\\s*([^\\n|]+)`, "i");
+    const match = rawNotes.match(regex);
+    return match ? match[1].trim() : fallback;
+  };
+
+  const nameLower = `${item.name || ""} ${item.model || ""} ${rawNotes}`.toLowerCase();
+  let tier: "gamer" | "workstation" | "office" = "gamer";
+  let tierLabel = "PC GAMER PRONTA-ENTREGA";
+  let defaultRuns = ["CS2", "Valorant", "Warzone", "GTA V / FiveM", "Fortnite"];
+
+  if (
+    nameLower.includes("office") ||
+    nameLower.includes("escrit") ||
+    nameLower.includes("estudo")
+  ) {
+    tier = "office";
+    tierLabel = "LINHA OFFICE & ESTUDO";
+    defaultRuns = ["Sistemas Comerciais", "Pacote Office", "Contabilidade", "Estudos", "2 Monitores"];
+  } else if (
+    nameLower.includes("workstation") ||
+    nameLower.includes("render") ||
+    nameLower.includes("arquitetura")
+  ) {
+    tier = "workstation";
+    tierLabel = "WORKSTATION & PROJETOS";
+    defaultRuns = ["AutoCAD", "Revit", "SketchUp", "Lumion", "Premiere Pro", "Render 3D"];
+  }
+
+  const rawRuns = extractField("Roda", "");
+  const runsTags = rawRuns
+    ? rawRuns
+        .split(/[,·/]/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : defaultRuns;
+
+  const extractedPhoto = extractField("Foto", "");
+  const unitPrice = item.unit_price ? Number(item.unit_price) : null;
+  const defaultInstallment = unitPrice
+    ? `ou em até 12x de ${formatBRL((unitPrice * 1.12) / 12)} no cartão`
+    : "Consulte condição à vista no PIX ou em até 12x no cartão";
+
+  const sku = (item.internal_sku || "").trim() || `CYB-${item.id.slice(0, 6).toUpperCase()}`;
+  const slug = slugifySku(item.internal_sku || `${item.name || "pc"}-${item.id.slice(0, 6)}`);
+  const motherboard = extractField("Placa-mãe", extractField("Placa-mae", "")) || null;
+  const fpsSummary = extractField("FPS", "") || null;
+  const whatsappOverride = sanitizePhone(extractField("WhatsApp", ""));
+  const stockQty = Number(item.current_stock || 0);
+
+  return {
+    id: item.id,
+    sku,
+    slug,
+    tier,
+    tierLabel,
+    badge: stockQty > 0 ? "DISPONÍVEL NA BANCADA" : "SOB ENCOMENDA",
+    name: String(item.name || "Computador Montado Cyber"),
+    subtitle: extractField(
+      "Resumo",
+      item.model || "Máquina montada, testada em bancada e pronta para retirada na loja física."
+    ),
+    cpu: extractField("CPU", extractField("Processador", item.brand || "Processador AMD Ryzen / Intel Core")),
+    gpu: extractField("GPU", extractField("Placa de Vídeo", extractField("Placa de Video", "Consulte configuração gráfica"))),
+    ram: extractField("RAM", extractField("Memória", extractField("Memoria", "16GB / 32GB Dual-Channel"))),
+    storage: extractField("SSD", extractField("Armazenamento", "SSD NVMe M.2 Alta Velocidade")),
+    motherboard,
+    psuCase: extractField("Gabinete", extractField("Fonte", "Fonte 80 Plus Certificada + Gabinete Ventilado")),
+    fpsSummary,
+    runsTags,
+    imageUrl: extractedPhoto || item.image_url || null,
+    priceCash: unitPrice,
+    priceInstallment: extractField("Parcelamento", defaultInstallment),
+    inStockQty: Math.max(0, stockQty),
+    whatsappOverride,
+    fromErp: true,
+  };
+}
+
+export function buildPcGamerWhatsAppMessage(params: {
+  pc?: Pick<ShowroomPC, "name" | "sku" | "cpu" | "gpu" | "ram" | "storage" | "priceCash">;
+  customNote?: string;
+  upgrades?: string[];
+  pagePath?: string;
+  promoCode?: string;
+}): string {
+  const code = params.promoCode || PCGAMER_PROMO_CODE;
+  const page = params.pagePath || "/pcgamer";
+
+  if (params.pc) {
+    const lines = [
+      `Olá! Vi o *${params.pc.name}* (${params.pc.sku}) em cyberinformatica.tech${page}:`,
+      `• CPU: ${params.pc.cpu}`,
+      `• GPU: ${params.pc.gpu}`,
+      `• RAM: ${params.pc.ram}`,
+      `• SSD: ${params.pc.storage}`,
+    ];
+    if (params.pc.priceCash) {
+      lines.push(`• Valor PIX: ${formatBRL(params.pc.priceCash)}`);
+    }
+    if (params.upgrades && params.upgrades.length > 0) {
+      lines.push(`• Gostaria de cotar também: ${params.upgrades.join(", ")}`);
+    }
+    if (params.customNote) {
+      lines.push(`• Observação: ${params.customNote}`);
+    }
+    lines.push("");
+    lines.push(`Código da página: ${code} (otimização + 3 jogos grátis)`);
+    lines.push("Ainda está disponível para testar na loja?");
+    return lines.join("\n");
+  }
+
+  const lines = [
+    `Olá! Vim pela página cyberinformatica.tech${page} e quero montar/personalizar um PC Gamer na Cyber Informática.`,
+  ];
+  if (params.upgrades && params.upgrades.length > 0) {
+    lines.push(`• Interesses: ${params.upgrades.join(", ")}`);
+  }
+  if (params.customNote) {
+    lines.push(`• Detalhes: ${params.customNote}`);
+  }
+  lines.push(`Código da página: ${code} (otimização + 3 jogos grátis)`);
+  return lines.join("\n");
+}
+
+function getSupabaseServerClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_CRM_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key =
+    process.env.SUPABASE_CRM_SERVICE_ROLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_CRM_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !key) return null;
+
+  return createClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+}
+
+export async function getShowroomPCs(options?: { includeOutOfStock?: boolean }): Promise<{
+  pcs: ShowroomPC[];
+  source: "erp_live" | "erp_empty";
+}> {
+  try {
+    const supabase = getSupabaseServerClient();
+    if (!supabase) return { pcs: [], source: "erp_empty" };
+
+    let query = supabase
+      .from("stock_items")
+      .select("*")
+      .eq("active", true)
+      .or(
+        "category.ilike.%PC Pronta-Entrega%,category.ilike.%Showroom%,category.ilike.%Computador Montado%,category.ilike.%PC Gamer%"
+      )
+      .order("created_at", { ascending: false })
+      .limit(24);
+
+    if (!options?.includeOutOfStock) {
+      query = query.gt("current_stock", 0);
+    }
+
+    const { data: items, error } = await query;
+
+    if (!error && items && items.length > 0) {
+      const erpPcs = (items as RawStockRow[]).map(parseErpStockToShowroom);
+      return { pcs: erpPcs, source: "erp_live" };
+    }
+  } catch (err) {
+    console.warn("Aviso ao consultar showroom/pcgamer no ERP:", err);
+  }
+
+  return { pcs: [], source: "erp_empty" };
+}
+
+export async function getShowroomPCBySlug(rawSlug: string): Promise<ShowroomPC | null> {
+  const target = slugifySku(decodeURIComponent(rawSlug || ""));
+  if (!target) return null;
+
+  const { pcs } = await getShowroomPCs({ includeOutOfStock: true });
+  return (
+    pcs.find(
+      (pc) =>
+        pc.slug === target ||
+        slugifySku(pc.sku) === target ||
+        pc.id.toLowerCase() === rawSlug.toLowerCase()
+    ) || null
+  );
+}

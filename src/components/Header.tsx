@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, X, ArrowUpRight, Search, Phone } from "lucide-react";
+import { Menu, X, ArrowUpRight, Search, Phone, Gamepad2 } from "lucide-react";
 import { brand } from "@/lib/brand";
 import CyberLogo from "./CyberLogo";
 import TrackedWhatsAppLink from "./TrackedWhatsAppLink";
@@ -10,7 +11,6 @@ import TrackedWhatsAppLink from "./TrackedWhatsAppLink";
 const TELAS_URL = "https://telas.cyberinformatica.tech";
 
 const NAV_ITEMS = [
-  { href: "/#showroom", label: "Showroom PCs", mobileLabel: "Showroom PCs Pronta-Entrega", sectionId: "showroom" },
   { href: "/#pc-builder", label: "PC Builder", mobileLabel: "PC Builder (Monte seu PC)", sectionId: "pc-builder" },
   { href: "/suporte-ti", label: "Suporte TI", mobileLabel: "Suporte em TI para Empresas", sectionId: "suporte-ti" },
   { href: "/#servicos", label: "Serviços", mobileLabel: "Serviços & Mezanino (2 Andares)", sectionId: "servicos" },
@@ -18,6 +18,8 @@ const NAV_ITEMS = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
+  const isPcGamerRoute = pathname?.startsWith("/pcgamer") ?? false;
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
@@ -97,6 +99,18 @@ export default function Header() {
 
           {/* Navegação Editorial Desktop */}
           <nav className="hidden xl:flex items-center gap-1 text-xs font-medium">
+            <Link
+              href="/pcgamer"
+              className={`whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 mr-1 font-mono text-[11px] font-bold uppercase tracking-wider border transition-colors ${
+                isPcGamerRoute
+                  ? "bg-white text-black border-white"
+                  : "bg-zinc-900 text-white border-zinc-600 hover:bg-white hover:text-black hover:border-white"
+              }`}
+            >
+              <Gamepad2 className="w-3.5 h-3.5 shrink-0" />
+              <span>PC Gamer</span>
+            </Link>
+
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.sectionId;
               return (
@@ -128,6 +142,18 @@ export default function Header() {
 
           {/* Ações à Direita (Dimensionadas para 360px sem aperto) */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <Link
+              href="/pcgamer"
+              className={`hidden sm:inline-flex xl:hidden items-center gap-1.5 px-3 py-2 border text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider transition-colors min-h-[38px] ${
+                isPcGamerRoute
+                  ? "bg-white text-black border-white"
+                  : "bg-zinc-900 hover:bg-white hover:text-black border-zinc-600 text-white"
+              }`}
+            >
+              <Gamepad2 className="w-3.5 h-3.5 shrink-0" />
+              <span>PC Gamer</span>
+            </Link>
+
             <Link
               href="/status"
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider transition-colors min-h-[38px]"
@@ -174,6 +200,17 @@ export default function Header() {
       {open && (
         <div className="xl:hidden bg-[#09090b] border-t border-zinc-800 px-4 py-5 text-xs">
           <div className="flex flex-col divide-y divide-zinc-800 border-y border-zinc-800 mb-5">
+            <Link
+              href="/pcgamer"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between font-mono font-bold uppercase tracking-wider bg-white text-black px-3 py-3.5 my-2 transition-colors hover:bg-zinc-200"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Gamepad2 className="w-4 h-4 shrink-0" />
+                <span>PC Gamer — Vitrine Pronta-Entrega</span>
+              </span>
+              <span className="font-mono">&rarr;</span>
+            </Link>
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
