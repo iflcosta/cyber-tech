@@ -29,9 +29,9 @@ export default function Hero() {
               </h1>
 
               <p className="text-xs sm:text-base text-zinc-300 leading-relaxed mb-5 sm:mb-7 max-w-xl">
-                Há 10 anos no Centro de Bragança. Máquinas montadas para testar e levar hoje, upgrades na hora no térreo e laboratório de placas de vídeo e{" "}
+                Há 10 anos no Centro de Bragança. PCs Gamer montados para testar e levar hoje, manutenção e upgrades de computadores e notebooks no térreo e{" "}
                 <strong className="text-white font-bold">
-                  troca só do vidro (tela original)
+                  assistência especializada em celulares
                 </strong>{" "}
                 no 2º andar.
               </p>
@@ -120,9 +120,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="https://telas.cyberinformatica.tech"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#celulares"
                 className="py-3 flex items-center justify-between gap-3 group hover:bg-zinc-900/50 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -131,15 +129,15 @@ export default function Hero() {
                   </span>
                   <div className="min-w-0">
                     <strong className="text-xs sm:text-sm font-bold text-white block truncate">
-                      Placas de Vídeo & Troca só do Vidro
+                      Manutenção Especializada em Celulares
                     </strong>
                     <span className="text-[11px] sm:text-xs text-zinc-400 block truncate">
-                      Recuperação de GPUs e tela original · Jefferson
+                      Tela, bateria, conector, placa e desoxidação · Jefferson
                     </span>
                   </div>
                 </div>
                 <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 border border-zinc-700 text-zinc-300 shrink-0">
-                  2º Andar ↗
+                  2º Andar
                 </span>
               </a>
             </div>

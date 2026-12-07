@@ -321,7 +321,7 @@ export default function StatusTrackerClient() {
             <p className="text-xs text-zinc-600 mt-2.5 pt-2.5 border-t border-zinc-200">
               Precisa de ajuda? Fale com nosso balcão:{' '}
               <a
-                href={`https://wa.me/55${brand.whatsapp}?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20minha%20Ordem%20de%20Servi%C3%A7o.`}
+                href={`https://wa.me/${brand.whatsapp}?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20minha%20Ordem%20de%20Servi%C3%A7o.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold text-zinc-950 underline"
@@ -351,7 +351,7 @@ export default function StatusTrackerClient() {
                 </p>
               </div>
               <a
-                href={`https://wa.me/55${brand.whatsapp}?text=${encodeURIComponent(
+                href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(
                   `Olá! Aqui é ${data.customer_first_name}. Gostaria de falar sobre a minha OS #${
                     data.os_number || data.short_id
                   } (${equipmentTypeLabel} ${equipmentTitle}).`,
@@ -414,7 +414,7 @@ export default function StatusTrackerClient() {
 
                 {/* Botão de aprovação */}
                 <a
-                  href={`https://wa.me/55${brand.whatsapp}?text=${encodeURIComponent(
+                  href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(
                     `Olá! Aqui é ${data.customer_first_name}. Acabei de conferir no portal e APROVO o orçamento da OS #${
                       data.os_number || data.short_id
                     } (${equipmentTypeLabel} ${equipmentTitle}) no valor de ${fmtBRL(
@@ -447,7 +447,7 @@ export default function StatusTrackerClient() {
                 </p>
               </div>
               <a
-                href={`https://wa.me/55${brand.whatsapp}?text=${encodeURIComponent(
+                href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(
                   `Olá! Aqui é ${data.customer_first_name}. Vi no portal que minha OS #${
                     data.os_number || data.short_id
                   } (${equipmentTitle}) está pronta para retirada!`,
@@ -786,7 +786,7 @@ export default function StatusTrackerClient() {
 
             <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 pt-4 border-t border-zinc-200">
               <a
-                href={`https://wa.me/55${brand.whatsapp}?text=${encodeURIComponent(
+                href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(
                   `Olá! Gostaria de falar sobre a minha OS #${data.os_number || data.short_id} (${equipmentTypeLabel} ${equipmentTitle}).`,
                 )}`}
                 target="_blank"

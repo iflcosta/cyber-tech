@@ -8,12 +8,11 @@ import { brand } from "@/lib/brand";
 import CyberLogo from "./CyberLogo";
 import TrackedWhatsAppLink from "./TrackedWhatsAppLink";
 
-const TELAS_URL = "https://telas.cyberinformatica.tech";
-
 const NAV_ITEMS = [
   { href: "/#pc-builder", label: "PC Builder", mobileLabel: "PC Builder (Monte seu PC)", sectionId: "pc-builder" },
+  { href: "/#servicos", label: "PC & Notebook", mobileLabel: "Manutenção PC & Notebook (1º Andar)", sectionId: "servicos" },
+  { href: "/#celulares", label: "Celulares", mobileLabel: "Manutenção de Celulares (2º Andar)", sectionId: "celulares" },
   { href: "/suporte-ti", label: "Suporte TI", mobileLabel: "Suporte em TI para Empresas", sectionId: "suporte-ti" },
-  { href: "/#servicos", label: "Serviços", mobileLabel: "Serviços & Mezanino (2 Andares)", sectionId: "servicos" },
   { href: "/#localizacao", label: "Localização", mobileLabel: "Endereço & Garantia 90 Dias", sectionId: "localizacao" },
 ];
 
@@ -127,17 +126,6 @@ export default function Header() {
                 </Link>
               );
             })}
-
-            <a
-              href={TELAS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="whitespace-nowrap inline-flex items-center gap-1 text-zinc-300 hover:text-white border-l border-zinc-800 pl-3 ml-2 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors"
-              title="Troca só do Vidro — Tela Original (2º Andar)"
-            >
-              <span>Telas Originais</span>
-              <ArrowUpRight size={13} className="text-zinc-500" />
-            </a>
           </nav>
 
           {/* Ações à Direita (Dimensionadas para 360px sem aperto) */}
@@ -222,16 +210,6 @@ export default function Header() {
                 <span className="font-mono text-zinc-500">&rarr;</span>
               </Link>
             ))}
-            <a
-              href={TELAS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between font-bold text-zinc-300 hover:text-white py-3.5 transition-colors"
-            >
-              <span>Troca só do Vidro — Salve sua Tela Original (2º Andar)</span>
-              <ArrowUpRight className="w-4 h-4 text-zinc-500 shrink-0" />
-            </a>
           </div>
 
           <div className="grid grid-cols-3 gap-2">

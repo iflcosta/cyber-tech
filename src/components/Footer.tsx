@@ -5,8 +5,6 @@ import { brand } from "@/lib/brand";
 import TrackedWhatsAppLink from "./TrackedWhatsAppLink";
 import CyberLogo from "./CyberLogo";
 
-const TELAS_URL = "https://telas.cyberinformatica.tech";
-
 /**
  * Footer — Cyber Informática (Monocromático Preto, Cinza e Branco & Google Ads Safe)
  */
@@ -23,7 +21,7 @@ export default function Footer() {
               <CyberLogo height={32} variant="dark" />
             </Link>
             <p className="text-xs text-zinc-400 leading-relaxed mb-4">
-              Há 10 anos no Centro de Bragança Paulista. Computadores montados à pronta-entrega, manutenção e upgrades no térreo e laboratório próprio de placas de vídeo e troca só do vidro mantendo sua tela original no 2º andar.
+              Há 10 anos no Centro de Bragança Paulista. PCs Gamer à pronta-entrega, manutenção e upgrades de computadores e notebooks no térreo e assistência especializada em celulares no 2º andar.
             </p>
             <div className="inline-block font-mono text-[11px] font-bold uppercase tracking-wider text-white border border-zinc-700 bg-zinc-900 px-3 py-1">
               GARANTIA LEGAL CDC 90 DIAS
@@ -83,12 +81,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/#servicos" className="text-zinc-300 hover:text-white transition-colors">
-                  Bancada Técnica & Serviços
+                  Manutenção PC & Notebook (1º Andar)
                 </Link>
               </li>
               <li>
-                <Link href="/#estrutura" className="text-zinc-300 hover:text-white transition-colors">
-                  Estrutura Física (2 Andares)
+                <Link href="/#celulares" className="text-zinc-300 hover:text-white transition-colors">
+                  Manutenção de Celulares (2º Andar)
                 </Link>
               </li>
               <li>
@@ -109,23 +107,23 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Laboratório 2º Andar & B2B */}
+          {/* Laboratório 2º Andar — Celulares */}
           <div>
             <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">
-              2º ANDAR // TROCA DE VIDRO & GPUS
+              2º ANDAR // MANUTENÇÃO DE CELULARES
             </h3>
             <p className="text-xs text-zinc-400 mb-4 leading-relaxed">
-              Trincou só o vidro do celular mas a imagem e o toque funcionam? Trocamos apenas o vidro externo preservando sua tela original de fábrica, além de reparo eletrônico de Placas de Vídeo (GPUs).
+              Tela quebrada, bateria viciada, conector de carga, aparelho molhado ou que não liga? Assistência própria para iPhone, Samsung, Motorola e Xiaomi com peças selecionadas e garantia de 90 dias.
             </p>
-            <a
-              href={TELAS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TrackedWhatsAppLink
+              phone={brand.whatsapp}
+              message="Olá! Vim pelo site da Cyber Informática e gostaria de orçar uma manutenção de celular."
+              source="footer_celulares"
               className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-black bg-white hover:bg-zinc-200 transition-colors px-4 py-2.5 uppercase tracking-wider"
             >
-              <span>Ver Troca de Vidro (Tela Original)</span>
+              <span>Orçar Manutenção de Celular</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            </TrackedWhatsAppLink>
           </div>
         </div>
 

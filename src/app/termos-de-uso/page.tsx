@@ -40,9 +40,8 @@ export default function TermosDeUsoPage() {
               <h2 className="display text-xl font-bold text-[var(--color-text-on-dark)] mb-3">2. Sobre a Cyber Informática</h2>
               <p>
                 A Cyber Informática é uma loja técnica de PC, notebook e celular com sede em Bragança Paulista / SP.
-                Oferecemos venda de equipamentos novos, montagem de PC sob medida, manutenção preventiva e corretiva,
-                troca de componentes, acessórios e — em nossa unidade industrial — laminação OCA de displays para
-                assistências técnicas e lojistas parceiros (telas.cyberinformatica.tech).
+                Oferecemos venda de computadores e equipamentos novos, montagem de PC sob medida, manutenção preventiva e corretiva,
+                troca de componentes, acessórios e manutenção especializada em celulares e smartphones (tela, bateria, conector e placa).
               </p>
             </section>
 

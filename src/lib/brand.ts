@@ -21,7 +21,7 @@ export const brand = {
     instagram: "https://instagram.com/cyberinfo.brag",
     facebook: "https://facebook.com/cyberinformatica"
   },
-  description: "Há 10 anos no Centro de Bragança Paulista (R. Cel. Teófilo Leme, 967). Computadores Gamer, Workstations e Office à pronta-entrega, montagem sob medida, upgrades de SSD/RAM, reparo de placas de vídeo e troca só do vidro mantendo sua tela original.",
+  description: "Há 10 anos no Centro de Bragança Paulista (R. Cel. Teófilo Leme, 967). PCs Gamer e Workstations à pronta-entrega, montagem sob medida, manutenção e upgrades de computadores/notebooks e assistência especializada em celulares.",
 
   seo: {
     keywords: [
@@ -30,8 +30,9 @@ export const brand = {
       "PC Gamer Bragança Paulista",
       "Montagem de PC Bragança Paulista",
       "Manutenção de Computador e Notebook Bragança Paulista",
-      "Troca de Vidro de Celular Tela Original Bragança Paulista",
-      "Reparo de Placa de Vídeo GPU Bragança Paulista",
+      "Manutenção de Celular Bragança Paulista",
+      "Troca de Tela e Bateria de Celular Bragança Paulista",
+      "Conserto de iPhone Samsung Motorola Xiaomi Bragança Paulista",
       "Upgrade SSD NVMe Memória RAM",
       "Cabos e Periféricos Bragança Paulista",
       "Workstation sob medida"

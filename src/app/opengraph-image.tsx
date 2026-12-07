@@ -238,7 +238,7 @@ export default async function Image() {
               }}
             >
               <span style={{ color: "#ffffff", fontWeight: 700 }}>
-                03 · Placas de Vídeo & Troca de Vidro
+                03 · Manutenção Especializada em Celulares
               </span>
               <span style={{ color: "#a1a1aa", fontSize: 13 }}>2º ANDAR</span>
             </div>

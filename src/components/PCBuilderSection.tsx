@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, ArrowRight, ArrowLeft, RotateCcw } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { trackWhatsAppClick } from "@/lib/gtag";
@@ -137,7 +138,7 @@ export default function PCBuilderSection() {
     .filter(Boolean)
     .join("\n");
 
-  const waUrl = `https://wa.me/55${brand.whatsapp}?text=${encodeURIComponent(waMessage)}`;
+  const waUrl = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(waMessage)}`;
 
   return (
     <section id="pc-builder" className="py-12 sm:py-20 bg-[#09090b] text-white border-b border-zinc-800">
@@ -146,15 +147,24 @@ export default function PCBuilderSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4 pb-6 sm:pb-8 border-b border-zinc-800">
           <div>
             <div className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-zinc-400 mb-1.5 sm:mb-2">
-              02 // PC BUILDER SOB MEDIDA
+              01 // PC BUILDER SOB MEDIDA
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
               Monte Seu PC e Peça Orçamento em 1 Clique.
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-zinc-400 max-w-md">
-            Escolha o perfil na Aba 1 para carregar nossa recomendação na hora — ou navegue pelas 4 abas para personalizar cada peça.
-          </p>
+          <div className="space-y-2 max-w-md">
+            <p className="text-xs sm:text-sm text-zinc-400">
+              Escolha o perfil na Aba 1 para carregar nossa recomendação na hora — ou navegue pelas 4 abas para personalizar cada peça.
+            </p>
+            <Link
+              href="/pcgamer"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-white underline underline-offset-4 hover:text-zinc-300"
+            >
+              <span>Prefere levar hoje? Ver PCs Gamer prontos em /pcgamer</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+            </Link>
+          </div>
         </div>
 
         {/* Console Compacto em Abas (Apenas 1 Etapa Visível por Vez = Zero Poluição) */}
@@ -563,7 +573,7 @@ export default function PCBuilderSection() {
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </a>
               <p className="text-[11px] font-mono text-zinc-500 text-center">
-                Enviamos o valor à vista e em 12x no seu WhatsApp.
+                Enviamos o valor com 12% OFF no PIX ou em até 10x sem juros no WhatsApp.
               </p>
             </div>
           </div>

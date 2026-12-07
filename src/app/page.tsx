@@ -9,8 +9,6 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
 import { brand } from "@/lib/brand";
 
-const TELAS_URL = "https://telas.cyberinformatica.tech";
-
 export default function Home() {
   return (
     <>
@@ -29,14 +27,14 @@ export default function Home() {
         <PCBuilderSection />
 
         {/* ========================================================================= */}
-        {/* SEÇÃO 03 UNIFICADA — SERVIÇOS, EQUIPE & OPERAÇÃO FÍSICA EM 2 ANDARES      */}
+        {/* SEÇÃO 02 UNIFICADA — SERVIÇOS, EQUIPE & OPERAÇÃO FÍSICA EM 2 ANDARES      */}
         {/* ========================================================================= */}
         <section id="servicos" className="py-12 sm:py-20 bg-zinc-100 border-b border-zinc-300">
           <div id="estrutura" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 sm:pb-8 border-b-2 border-zinc-950 mb-6 sm:mb-8">
               <div>
                 <div className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-zinc-500 mb-1.5 sm:mb-2">
-                  03 // ESTRUTURA FÍSICA DE 2 ANDARES & SERVIÇOS ESPECIALIZADOS
+                  02 // ESTRUTURA FÍSICA DE 2 ANDARES & SERVIÇOS ESPECIALIZADOS
                 </div>
                 <h2 className="text-2xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">
                   Dois Pisos de Operação. Um Canal Direto para Cada Demanda.
@@ -136,65 +134,65 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* COLUNA 02: 2º ANDAR (MEZANINO — LABORATÓRIO) */}
-              <div className="p-4 sm:p-8 bg-[#09090b] text-white flex flex-col justify-between">
+              {/* COLUNA 02: 2º ANDAR (MEZANINO — MANUTENÇÃO DE CELULARES) */}
+              <div id="celulares" className="p-4 sm:p-8 bg-[#09090b] text-white flex flex-col justify-between scroll-mt-24">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] sm:text-xs pb-3.5 mb-4 border-b border-zinc-800">
                     <span className="font-bold text-black bg-white px-2.5 py-1">
                       2º ANDAR // MEZANINO
                     </span>
                     <span className="text-zinc-400 font-bold uppercase">
-                      ESP. JEFFERSON · B2C & B2B
+                      ESP. JEFFERSON · CELULARES
                     </span>
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2">
-                    Laboratório de Placas de Vídeo (GPUs) & Troca só do Vidro
+                    Manutenção Especializada em Celulares & Smartphones
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
-                    Laboratório isolado no segundo andar com microscópio trinocular, estação de retrabalho eletrônico e câmara industrial a vácuo. Sem terceirização.
+                    Laboratório próprio no segundo andar com microscópio, ferramentas de precisão e peças selecionadas para iPhone, Samsung, Motorola e Xiaomi. Sem terceirização.
                   </p>
 
                   <div className="divide-y divide-zinc-800 border-y border-zinc-800 mb-5">
                     <div className="py-3.5">
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <strong className="text-xs sm:text-sm font-extrabold text-white">
-                          01. Reparo Eletrônico de Placas de Vídeo (GPUs)
+                          01. Troca de Tela / Display & Bateria
+                        </strong>
+                        <span className="font-mono text-[10px] font-bold uppercase bg-white text-black px-2 py-0.5 shrink-0">
+                          No Mesmo Dia
+                        </span>
+                      </div>
+                      <span className="text-xs text-zinc-400 block leading-relaxed">
+                        Substituição de telas quebradas, sem imagem ou touch falhando e baterias viciadas com peças de alta qualidade, vedação limpa e teste completo na entrega.
+                      </span>
+                    </div>
+
+                    <div className="py-3.5">
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <strong className="text-xs sm:text-sm font-extrabold text-white">
+                          02. Conector de Carga, Câmera, Áudio & Botões
+                        </strong>
+                        <span className="font-mono text-[10px] font-bold uppercase bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-zinc-300 shrink-0">
+                          Peças na Loja
+                        </span>
+                      </div>
+                      <span className="text-xs text-zinc-400 block leading-relaxed">
+                        Celular não carrega, mal contato no cabo, microfone baixo, câmera embaçada ou botão travado? Diagnóstico ágil na bancada com reparo garantido.
+                      </span>
+                    </div>
+
+                    <div className="py-3.5">
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <strong className="text-xs sm:text-sm font-extrabold text-white">
+                          03. Reparo de Placa, Desoxidação & Aparelho que Não Liga
                         </strong>
                         <span className="font-mono text-[10px] font-bold uppercase bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-zinc-300 shrink-0">
                           Lab Próprio
                         </span>
                       </div>
                       <span className="text-xs text-zinc-400 block leading-relaxed">
-                        Diagnóstico de curto em linhas 12V/VCore/VRAM, troca de componentes e recuperação de placas NVIDIA RTX e AMD Radeon.
-                      </span>
-                    </div>
-
-                    <div className="py-3.5">
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <strong className="text-xs sm:text-sm font-extrabold text-white">
-                          02. Troca só do Vidro (Salve sua Tela Original)
-                        </strong>
-                        <span className="font-mono text-[10px] font-bold uppercase bg-white text-black px-2 py-0.5 shrink-0">
-                          Tela Original
-                        </span>
-                      </div>
-                      <span className="text-xs text-zinc-400 block leading-relaxed">
-                        A imagem e o toque funcionam? Trocamos apenas o vidro externo trincado a vácuo, mantendo sua tela original com até 70% de economia.
-                      </span>
-                    </div>
-
-                    <div className="py-3.5">
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <strong className="text-xs sm:text-sm font-extrabold text-white">
-                          03. Parceria B2B para Lojistas da Região
-                        </strong>
-                        <span className="font-mono text-[10px] font-bold uppercase bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-zinc-300 shrink-0">
-                          Atacado B2B
-                        </span>
-                      </div>
-                      <span className="text-xs text-zinc-400 block leading-relaxed">
-                        Tabela de atacado e prioridade de lote para lojistas de Bragança Paulista, Atibaia, Itatiba, Socorro e Extrema.
+                        Análise eletrônica em microscópio para smartphones que molharam, sofreram queda ou pararam de ligar — buscando recuperar o aparelho e preservar seus dados.
                       </span>
                     </div>
                   </div>
@@ -203,23 +201,21 @@ export default function Home() {
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <TrackedWhatsAppLink
                     phone={brand.whatsapp}
-                    message="Olá! Vim pelo site da Cyber Informática e gostaria de falar com o laboratório do 2º andar sobre reparo de Placa de Vídeo (GPU) ou troca só do vidro."
-                    source="mezanino_lab_btn"
+                    message="Olá! Vim pelo site da Cyber Informática e gostaria de orçar uma manutenção de celular no 2º andar."
+                    source="mezanino_celular_btn"
                     className="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-zinc-200 text-black font-mono font-bold uppercase tracking-wider py-3.5 px-4 text-xs transition-colors min-h-[46px]"
                   >
-                    <span>Falar com o Lab (GPU / Vidro)</span>
+                    <span>Orçar Manutenção de Celular</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </TrackedWhatsAppLink>
 
-                  <a
-                    href={TELAS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/status"
                     className="inline-flex items-center justify-center gap-1.5 border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-white font-mono font-bold uppercase tracking-wider py-3.5 px-4 text-xs transition-colors min-h-[46px]"
                   >
-                    <span>Site de Telas</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                  </a>
+                    <span>Acompanhar OS</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -285,13 +281,17 @@ export default function Home() {
               <div className="p-4 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
                 <div className="lg:col-span-7 space-y-3">
                   <div className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-zinc-500">
-                    04 // LOJA FÍSICA HÁ 10 ANOS NO CENTRO DE BRAGANÇA PAULISTA
+                    03 // LOJA FÍSICA HÁ 10 ANOS NO CENTRO DE BRAGANÇA PAULISTA
                   </div>
                   <h2 className="text-2xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">
                     Rua Coronel Teófilo Leme, 967 — Centro
                   </h2>
                   <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed max-w-2xl">
-                    Estacionamento fácil na região central. Venha testar os computadores do Showroom pessoalmente ou traga seu equipamento para avaliação direta no balcão.
+                    Estacionamento fácil na região central. Venha testar os computadores da nossa{" "}
+                    <Link href="/pcgamer" className="underline font-bold text-zinc-950">
+                      vitrine PC Gamer
+                    </Link>{" "}
+                    pessoalmente ou traga seu PC, notebook ou celular para avaliação direta no balcão.
                   </p>
 
                   <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3 pt-2 text-xs font-mono">
