@@ -5,21 +5,21 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { ContactForm } from "./ContactForm";
 import { brand } from "@/lib/brand";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
-import { MapPin, Clock, Mail } from "lucide-react";
+import { MapPin, Clock, Mail, Phone, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contato | Cyber Informática",
   description:
-    "Fale com a curadoria técnica da Cyber Informática. PC, notebook, celular e parceria com lojistas. Resposta rápida no WhatsApp.",
+    "Fale com a equipe da Cyber Informática em Bragança Paulista. PC Gamer pronta-entrega, manutenção de computadores e notebooks, assistência em celulares e suporte em TI.",
   alternates: { canonical: `${brand.url}/contato` },
   openGraph: {
     title: "Contato | Cyber Informática",
     description:
-      "Fale com a curadoria técnica da Cyber Informática. PC, notebook, celular e parceria com lojistas.",
+      "Fale com a equipe da Cyber Informática em Bragança Paulista. PC Gamer, manutenção de PCs/notebooks, celulares e suporte em TI.",
     url: `${brand.url}/contato`,
     images: [
       {
-        url: `${brand.url}/og-image.png`,
+        url: `${brand.url}/opengraph-image?v=2026`,
         width: 1200,
         height: 630,
         alt: "Contato - Cyber Informática",
@@ -31,7 +31,8 @@ export const metadata: Metadata = {
   },
 };
 
-const whatsappMessage = "Olá! Vim pelo site da Cyber e gostaria de falar com a curadoria técnica.";
+const whatsappMessage =
+  "Olá! Vim pela página de contato da Cyber Informática e gostaria de um orçamento.";
 
 export default function ContatoPage() {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -41,68 +42,90 @@ export default function ContatoPage() {
   return (
     <>
       <Header />
-      <main id="main" className="min-h-screen bg-[var(--bg-primary)] pt-32 pb-20">
-        <div className="container-narrow">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            {/* Coluna esquerda — texto + contato */}
-            <div>
-              <span className="kicker">Contato</span>
-              <h1 className="display mt-3 text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--color-text-on-dark)] mb-6">
-                Fala com a curadoria técnica.
-              </h1>
-              <p className="text-base sm:text-lg text-[var(--color-text-on-dark-muted)] leading-relaxed mb-8">
-                Manda o que você precisa — orçamento, dúvida, parceria. Respondemos rápido, sem script e sem chatbot.
-              </p>
+      <main id="main" className="min-h-screen bg-[#09090b] text-zinc-100 pt-8 sm:pt-14 pb-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 items-start">
+            {/* Coluna esquerda — endereço e canais diretos */}
+            <div className="lg:col-span-6 space-y-6">
+              <div>
+                <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-widest text-zinc-400 border border-zinc-800 bg-zinc-900 px-3 py-1 mb-4">
+                  CONTATO · BRAGANÇA PAULISTA
+                </span>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+                  Fale direto com a equipe da loja.
+                </h1>
+                <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  Envie sua mensagem para orçamento de PC Gamer, manutenção de computadores e
+                  notebooks, assistência em celulares ou suporte em TI. Atendimento humano e rápido.
+                </p>
+              </div>
 
-              <div className="space-y-4 mb-8">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[var(--color-cyber-blue)]/10 flex items-center justify-center flex-shrink-0">
-                    <MapPin size={18} className="text-[var(--color-cyber-blue)]" />
+              <div className="divide-y divide-zinc-800 border-y border-zinc-800">
+                <div className="py-4 flex items-start gap-3.5">
+                  <div className="w-10 h-10 border border-zinc-700 bg-zinc-900 flex items-center justify-center shrink-0 text-white">
+                    <MapPin size={18} />
                   </div>
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-[var(--color-text-on-dark-muted)] font-semibold mb-1">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 font-bold mb-1">
                       Endereço
                     </p>
-                    <p className="text-[var(--color-text-on-dark)]">
-                      <a
-                        href={mapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-[var(--color-cyber-blue)] transition-colors underline underline-offset-4 decoration-[var(--color-border-on-dark)]"
-                      >
-                        {brand.address.street}, {brand.address.number} — Centro
-                        <br />
-                        {brand.address.city} / SP · CEP 12914-070
-                      </a>
+                    <a
+                      href={mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-zinc-200 hover:text-white underline underline-offset-4 transition-colors"
+                    >
+                      {brand.address.street}, {brand.address.number} — Centro
+                      <br />
+                      {brand.address.city} / SP · CEP 12900-005
+                    </a>
+                  </div>
+                </div>
+
+                <div className="py-4 flex items-start gap-3.5">
+                  <div className="w-10 h-10 border border-zinc-700 bg-zinc-900 flex items-center justify-center shrink-0 text-white">
+                    <Clock size={18} />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 font-bold mb-1">
+                      Horário de Funcionamento
+                    </p>
+                    <p className="text-sm text-zinc-200">{brand.openingHours}</p>
+                  </div>
+                </div>
+
+                <div className="py-4 flex items-start gap-3.5">
+                  <div className="w-10 h-10 border border-zinc-700 bg-zinc-900 flex items-center justify-center shrink-0 text-white">
+                    <Phone size={18} />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 font-bold mb-1">
+                      Telefones
+                    </p>
+                    <p className="text-sm text-zinc-200 font-mono">
+                      Fixo:{" "}
+                      <a href={`tel:+${brand.landline}`} className="hover:text-white underline">
+                        {brand.landlineFormatted}
+                      </a>{" "}
+                      · WhatsApp: {brand.whatsappFormatted}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[var(--color-cyber-blue)]/10 flex items-center justify-center flex-shrink-0">
-                    <Clock size={18} className="text-[var(--color-cyber-blue)]" />
+                <div className="py-4 flex items-start gap-3.5">
+                  <div className="w-10 h-10 border border-zinc-700 bg-zinc-900 flex items-center justify-center shrink-0 text-white">
+                    <Mail size={18} />
                   </div>
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-[var(--color-text-on-dark-muted)] font-semibold mb-1">
-                      Horário
-                    </p>
-                    <p className="text-[var(--color-text-on-dark)]">{brand.openingHours}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[var(--color-cyber-blue)]/10 flex items-center justify-center flex-shrink-0">
-                    <Mail size={18} className="text-[var(--color-cyber-blue)]" />
-                  </div>
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-[var(--color-text-on-dark-muted)] font-semibold mb-1">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 font-bold mb-1">
                       E-mail
                     </p>
-                    <p className="text-[var(--color-text-on-dark)]">
-                      <a href={`mailto:${brand.email}`} className="hover:text-[var(--color-cyber-blue)] transition-colors">
-                        {brand.email}
-                      </a>
-                    </p>
+                    <a
+                      href={`mailto:${brand.email}`}
+                      className="text-sm text-zinc-200 hover:text-white transition-colors"
+                    >
+                      {brand.email}
+                    </a>
                   </div>
                 </div>
               </div>
@@ -111,15 +134,16 @@ export default function ContatoPage() {
                 phone={brand.whatsapp}
                 message={whatsappMessage}
                 source="contato"
-                className="btn-ghost inline-flex"
+                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-zinc-200 text-black font-mono font-bold uppercase tracking-wider px-6 py-3.5 text-xs transition-colors min-h-[48px]"
                 ariaLabel="Abrir WhatsApp da Cyber Informática"
               >
-                Prefere WhatsApp? Clica aqui →
+                <span>Chamar no WhatsApp Agora</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
               </TrackedWhatsAppLink>
             </div>
 
-            {/* Coluna direita — form */}
-            <div>
+            {/* Coluna direita — formulário */}
+            <div className="lg:col-span-6">
               <ContactForm />
             </div>
           </div>

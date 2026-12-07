@@ -169,7 +169,7 @@ export default function RootLayout({
                   "streetAddress": "Rua Coronel Teófilo Leme, 967",
                   "addressLocality": "Bragança Paulista",
                   "addressRegion": "SP",
-                  "postalCode": "12900-000",
+                  "postalCode": "12900-005",
                   "addressCountry": "BR"
                 },
                 "geo": {
@@ -199,10 +199,10 @@ export default function RootLayout({
                   "@type": "ReserveAction",
                   "target": {
                     "@type": "EntryPoint",
-                    "urlTemplate": `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo site da Cyber e gostaria de falar com a curadoria técnica.")}`,
+                    "urlTemplate": `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo site da Cyber Informática e gostaria de falar com a equipe.")}`,
                     "inLanguage": "pt-BR"
                   },
-                  "name": "Falar com a curadoria"
+                  "name": "Falar com a equipe"
                 }
               },
               {
@@ -211,10 +211,10 @@ export default function RootLayout({
                 "mainEntity": [
                   {
                     "@type": "Question",
-                    "name": "A Cyber Informática atende cliente final e lojistas?",
+                    "name": "Quais serviços a Cyber Informática oferece em Bragança Paulista?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Sim. Atendemos o cliente final com curadoria técnica e montagem, e lojistas e assistências parceiras com indicação técnica e pós-venda estendido."
+                      "text": "Oferecemos PCs Gamer à pronta-entrega (testados na bancada), manutenção e upgrades de computadores e notebooks no 1º andar, assistência especializada em celulares no 2º andar e suporte em TI para empresas."
                     }
                   },
                   {
@@ -222,23 +222,23 @@ export default function RootLayout({
                     "name": "Onde fica a loja?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Rua Coronel Teófilo Leme, 967, Bragança Paulista / SP. Sem agendamento, basta ir à loja."
+                      "text": "Rua Coronel Teófilo Leme, 967, Centro, Bragança Paulista / SP (CEP 12900-005). Sem agendamento, basta ir à loja."
                     }
                   },
                   {
                     "@type": "Question",
-                    "name": "Quais produtos a Cyber vende?",
+                    "name": "Quais marcas de celular vocês atendem?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "PC sob medida (gamer e workstation), notebook, celular e acessórios, com curadoria técnica em todas as categorias."
+                      "text": "Atendemos iPhone, Samsung, Motorola e Xiaomi no nosso laboratório próprio no 2º andar: troca de tela e bateria, conector de carga, câmera, desoxidação e reparo de placa."
                     }
                   },
                   {
                     "@type": "Question",
-                    "name": "Como posso falar com a curadoria técnica?",
+                    "name": "Como falar com a Cyber Informática?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Pelo WhatsApp (11) 96664-6190, Telefone Fixo (11) 4032-6582 ou diretamente na loja."
+                      "text": "Pelo WhatsApp (11) 96664-6190, Telefone Fixo (11) 4032-6582 ou diretamente na loja no Centro de Bragança Paulista."
                     }
                   }
                 ]

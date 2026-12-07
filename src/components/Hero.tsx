@@ -24,8 +24,8 @@ export default function Hero() {
                 <span>RUA CORONEL TEÓFILO LEME, 967 — CENTRO</span>
               </div>
 
-              <h1 className="text-[28px] sm:text-5xl lg:text-[52px] font-extrabold text-white tracking-tight leading-[1.06] mb-3.5 sm:mb-4">
-                Computadores Prontos, Bancada Rápida e Laboratório Próprio.
+              <h1 className="text-[28px] sm:text-5xl lg:text-[50px] font-extrabold text-white tracking-tight leading-[1.06] mb-3.5 sm:mb-4">
+                PC Gamer Pronta-Entrega, Manutenção de PCs e Assistência em Celulares.
               </h1>
 
               <p className="text-xs sm:text-base text-zinc-300 leading-relaxed mb-5 sm:mb-7 max-w-xl">
@@ -110,7 +110,7 @@ export default function Hero() {
                       Manutenção Rápida, SSD/RAM & Cabos
                     </strong>
                     <span className="text-[11px] sm:text-xs text-zinc-400 block truncate">
-                      Upgrades na hora e peças · Felipe, Iago e Eduardo
+                      Upgrades na hora, formatação, SSDs e peças em estoque
                     </span>
                   </div>
                 </div>
@@ -132,7 +132,7 @@ export default function Hero() {
                       Manutenção Especializada em Celulares
                     </strong>
                     <span className="text-[11px] sm:text-xs text-zinc-400 block truncate">
-                      Tela, bateria, conector, placa e desoxidação · Jefferson
+                      Troca de tela, bateria, conector, placa e desoxidação
                     </span>
                   </div>
                 </div>

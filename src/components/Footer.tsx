@@ -85,6 +85,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/suporte-ti" className="text-zinc-300 hover:text-white transition-colors">
+                  Suporte em TI para Empresas
+                </Link>
+              </li>
+              <li>
+                <Link href="/contato" className="text-zinc-300 hover:text-white transition-colors">
+                  Contato & Orçamento
+                </Link>
+              </li>
+              <li>
                 <Link href="/status" className="text-white font-mono font-bold uppercase hover:underline transition-colors">
                   Consultar Ordem de Serviço &rarr;
                 </Link>

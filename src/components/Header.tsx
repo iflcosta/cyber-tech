@@ -8,16 +8,46 @@ import { brand } from "@/lib/brand";
 import CyberLogo from "./CyberLogo";
 import TrackedWhatsAppLink from "./TrackedWhatsAppLink";
 
-const NAV_ITEMS = [
-  { href: "/#servicos", label: "PC & Notebook", mobileLabel: "Manutenção PC & Notebook (1º Andar)", sectionId: "servicos" },
-  { href: "/#celulares", label: "Celulares", mobileLabel: "Manutenção de Celulares (2º Andar)", sectionId: "celulares" },
-  { href: "/suporte-ti", label: "Suporte TI", mobileLabel: "Suporte em TI para Empresas", sectionId: "suporte-ti" },
-  { href: "/#localizacao", label: "Localização", mobileLabel: "Endereço & Garantia 90 Dias", sectionId: "localizacao" },
+interface NavItem {
+  href: string;
+  label: string;
+  mobileLabel: string;
+  sectionId?: string;
+  routePrefix?: string;
+}
+
+const NAV_ITEMS: NavItem[] = [
+  {
+    href: "/#servicos",
+    label: "PC & Notebook",
+    mobileLabel: "Manutenção PC & Notebook (1º Andar)",
+    sectionId: "servicos",
+  },
+  {
+    href: "/#celulares",
+    label: "Celulares",
+    mobileLabel: "Manutenção de Celulares (2º Andar)",
+  },
+  {
+    href: "/suporte-ti",
+    label: "Suporte TI",
+    mobileLabel: "Suporte em TI para Empresas",
+    routePrefix: "/suporte-ti",
+  },
+  {
+    href: "/#localizacao",
+    label: "Localização",
+    mobileLabel: "Endereço & Garantia 90 Dias",
+    sectionId: "localizacao",
+  },
 ];
 
 export default function Header() {
   const pathname = usePathname();
   const isPcGamerRoute = pathname?.startsWith("/pcgamer") ?? false;
+  const isStatusRoute = pathname?.startsWith("/status") ?? false;
+  const isHomeRoute = pathname === "/";
+
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
@@ -25,11 +55,20 @@ export default function Header() {
     "Olá! Vim pelo site da Cyber Informática e gostaria de falar com a equipe.";
 
   useEffect(() => {
-    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
+    if (
+      !isHomeRoute ||
+      typeof window === "undefined" ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return;
+    }
 
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.sectionId)).filter(
-      (el): el is HTMLElement => el !== null
+    const observedIds = NAV_ITEMS.map((item) => item.sectionId).filter(
+      (id): id is string => Boolean(id)
     );
+    const sections = observedIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
 
     if (sections.length === 0) return;
 
@@ -47,7 +86,7 @@ export default function Header() {
 
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, []);
+  }, [isHomeRoute]);
 
   return (
     <header className="sticky top-0 z-50 bg-[#09090b]/95 backdrop-blur-md border-b border-zinc-800 text-white">
@@ -95,8 +134,8 @@ export default function Header() {
             <CyberLogo height={30} variant="dark" />
           </Link>
 
-          {/* Navegação Editorial Desktop */}
-          <nav className="hidden xl:flex items-center gap-1 text-xs font-medium">
+          {/* Navegação Editorial Desktop (visível já a partir de 1024px / lg) */}
+          <nav className="hidden lg:flex items-center gap-1 text-xs font-medium">
             <Link
               href="/pcgamer"
               className={`whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 mr-1 font-mono text-[11px] font-bold uppercase tracking-wider border transition-colors ${
@@ -110,12 +149,15 @@ export default function Header() {
             </Link>
 
             {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.sectionId;
+              const isActive = item.routePrefix
+                ? (pathname?.startsWith(item.routePrefix) ?? false)
+                : isHomeRoute && Boolean(item.sectionId) && activeSection === item.sectionId;
+
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap px-3 py-1.5 transition-colors border-b-2 font-mono text-[11px] uppercase tracking-wider ${
+                  className={`whitespace-nowrap px-2.5 xl:px-3 py-1.5 transition-colors border-b-2 font-mono text-[11px] uppercase tracking-wider ${
                     isActive
                       ? "text-white font-bold border-white"
                       : "text-zinc-400 hover:text-white border-transparent"
@@ -127,11 +169,11 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Ações à Direita (Dimensionadas para 360px sem aperto) */}
+          {/* Ações à Direita */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
               href="/pcgamer"
-              className={`hidden sm:inline-flex xl:hidden items-center gap-1.5 px-3 py-2 border text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider transition-colors min-h-[38px] ${
+              className={`hidden sm:inline-flex lg:hidden items-center gap-1.5 px-3 py-2 border text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider transition-colors min-h-[38px] ${
                 isPcGamerRoute
                   ? "bg-white text-black border-white"
                   : "bg-zinc-900 hover:bg-white hover:text-black border-zinc-600 text-white"
@@ -143,21 +185,29 @@ export default function Header() {
 
             <Link
               href="/status"
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider transition-colors min-h-[38px]"
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 border text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider transition-colors min-h-[38px] ${
+                isStatusRoute
+                  ? "bg-white text-black border-white"
+                  : "bg-zinc-900 hover:bg-zinc-800 border-zinc-700 text-zinc-100"
+              }`}
             >
-              <Search className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+              <Search
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  isStatusRoute ? "text-black" : "text-zinc-400"
+                }`}
+              />
               <span className="hidden sm:inline">Consultar OS</span>
               <span className="sm:hidden">OS</span>
             </Link>
 
+            {/* Telefone fixo no mobile (no desktop já aparece clicável na faixa superior) */}
             <a
               href={`tel:+${brand.landline}`}
-              className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider transition-colors min-h-[38px]"
+              className="md:hidden inline-flex items-center gap-1.5 px-2 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-100 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors min-h-[38px]"
               title={`Ligar para o Telefone Fixo: ${brand.landlineFormatted}`}
             >
               <Phone className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-              <span className="hidden md:inline">{brand.landlineFormatted}</span>
-              <span className="md:hidden">Fixo</span>
+              <span>Fixo</span>
             </a>
 
             <TrackedWhatsAppLink
@@ -173,7 +223,7 @@ export default function Header() {
 
             <button
               onClick={() => setOpen(!open)}
-              className="xl:hidden w-10 h-10 flex items-center justify-center text-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 focus:outline-none transition-colors cursor-pointer shrink-0"
+              className="lg:hidden w-10 h-10 flex items-center justify-center text-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 focus:outline-none transition-colors cursor-pointer shrink-0"
               aria-label={open ? "Fechar Menu" : "Abrir Menu"}
               aria-expanded={open}
             >
@@ -185,7 +235,7 @@ export default function Header() {
 
       {/* Menu Mobile */}
       {open && (
-        <div className="xl:hidden bg-[#09090b] border-t border-zinc-800 px-4 py-5 text-xs">
+        <div className="lg:hidden bg-[#09090b] border-t border-zinc-800 px-4 py-5 text-xs">
           <div className="flex flex-col divide-y divide-zinc-800 border-y border-zinc-800 mb-5">
             <Link
               href="/pcgamer"
@@ -205,7 +255,7 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-between font-bold text-zinc-200 hover:text-white py-3.5 transition-colors"
               >
-                <span>{item.mobileLabel || item.label}</span>
+                <span>{item.mobileLabel}</span>
                 <span className="font-mono text-zinc-500">&rarr;</span>
               </Link>
             ))}

@@ -181,7 +181,7 @@ export default function SuporteTIPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-[#09090b] text-zinc-100 pt-28 pb-20 font-sans antialiased">
+      <main className="min-h-screen bg-[#09090b] text-zinc-100 pt-6 sm:pt-10 pb-20 font-sans antialiased">
         {/* Hero */}
         <section className="container-narrow py-10 md:py-16">
           <div className="max-w-3xl">

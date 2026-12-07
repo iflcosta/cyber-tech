@@ -21,7 +21,7 @@ export default function Home() {
         {/* ========================================================================= */}
         {/* SEÇÃO 01 UNIFICADA — SERVIÇOS, EQUIPE & OPERAÇÃO FÍSICA EM 2 ANDARES      */}
         {/* ========================================================================= */}
-        <section id="servicos" className="py-12 sm:py-20 bg-zinc-100 border-b border-zinc-300">
+        <section id="servicos" className="py-12 sm:py-20 bg-zinc-100 border-b border-zinc-300 scroll-mt-24">
           <div id="estrutura" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 sm:pb-8 border-b-2 border-zinc-950 mb-6 sm:mb-8">
               <div>
@@ -47,7 +47,7 @@ export default function Home() {
                       1º ANDAR // TÉRREO
                     </span>
                     <span className="text-zinc-500 font-bold uppercase">
-                      FELIPE · IAGO · EDUARDO
+                      BANCADA · PC & NOTEBOOK
                     </span>
                   </div>
 
@@ -97,7 +97,10 @@ export default function Home() {
                         </span>
                       </div>
                       <span className="text-xs text-zinc-600 block leading-relaxed">
-                        Prioridade de bancada, máquinas prontas para trabalho, recibo detalhado e garantia legal de 90 dias.
+                        Prioridade de bancada, atendimento remoto/presencial, recibo detalhado e garantia legal de 90 dias.{" "}
+                        <Link href="/suporte-ti" className="font-bold text-zinc-950 underline underline-offset-4">
+                          Ver planos de Suporte TI &rarr;
+                        </Link>
                       </span>
                     </div>
                   </div>
@@ -127,14 +130,14 @@ export default function Home() {
               </div>
 
               {/* COLUNA 02: 2º ANDAR (MEZANINO — MANUTENÇÃO DE CELULARES) */}
-              <div id="celulares" className="p-4 sm:p-8 bg-[#09090b] text-white flex flex-col justify-between scroll-mt-24">
+              <div id="celulares" className="p-4 sm:p-8 bg-[#09090b] text-white flex flex-col justify-between scroll-mt-28">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] sm:text-xs pb-3.5 mb-4 border-b border-zinc-800">
                     <span className="font-bold text-black bg-white px-2.5 py-1">
                       2º ANDAR // MEZANINO
                     </span>
                     <span className="text-zinc-400 font-bold uppercase">
-                      ESP. JEFFERSON · CELULARES
+                      LAB PRÓPRIO · CELULARES
                     </span>
                   </div>
 
@@ -215,9 +218,9 @@ export default function Home() {
         </section>
 
         {/* ========================================================================= */}
-        {/* SEÇÃO 04 — GARANTIA DE BANCADA & ENDEREÇO NO CENTRO DE BRAGANÇA           */}
+        {/* SEÇÃO 02 — GARANTIA DE BANCADA & ENDEREÇO NO CENTRO DE BRAGANÇA           */}
         {/* ========================================================================= */}
-        <section id="localizacao" className="py-12 sm:py-20 bg-white">
+        <section id="localizacao" className="py-12 sm:py-20 bg-white scroll-mt-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="border-2 border-zinc-950 bg-white">
               {/* Faixa Superior Compacta de Garantias (3 Pilares) */}
