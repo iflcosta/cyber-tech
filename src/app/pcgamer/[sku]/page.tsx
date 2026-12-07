@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Gamepad2, ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import PcGamerDetailClient from "@/components/PcGamerDetailClient";
 import PcGamerWhatsAppButton from "@/components/PcGamerWhatsAppButton";
 import { brand } from "@/lib/brand";
@@ -115,7 +114,6 @@ export default async function PcGamerSetupPage({ params }: PageProps) {
           </div>
         </main>
         <Footer />
-        <WhatsAppButton />
       </>
     );
   }
@@ -290,7 +288,6 @@ export default async function PcGamerSetupPage({ params }: PageProps) {
         </section>
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }

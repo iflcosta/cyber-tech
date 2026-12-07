@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import PcGamerCatalogClient from "@/components/PcGamerCatalogClient";
 import PcGamerWhatsAppButton from "@/components/PcGamerWhatsAppButton";
 import { brand } from "@/lib/brand";
@@ -28,7 +27,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: `PC Gamer Pronta-Entrega em Bragança Paulista | ${brand.name}`,
   description:
-    "PC Gamer montado e testado na loja em Bragança Paulista. Teste ligado na bancada antes de levar, troque GPU/RAM/SSD na hora, pague no PIX ou em até 12x com garantia física da Cyber Informática.",
+    "PC Gamer montado e testado na loja em Bragança Paulista. Teste ligado na bancada antes de levar, troque GPU/RAM/SSD na hora, ganhe 12% OFF no PIX ou parcele em até 10x sem juros com garantia física da Cyber Informática.",
   keywords: [
     "PC Gamer Bragança Paulista",
     "Comprar PC Gamer Bragança Paulista",
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `PC Gamer Pronta-Entrega em Bragança Paulista — ${brand.name}`,
     description:
-      "Computadores Gamer montados, testados em bancada e prontos para retirada hoje no Centro de Bragança Paulista. PIX ou até 12x com garantia física.",
+      "Computadores Gamer montados, testados em bancada e prontos para retirada hoje no Centro de Bragança Paulista. 12% OFF no PIX ou até 10x sem juros com garantia física.",
     url: `${brand.url}/pcgamer`,
     type: "website",
     images: [
@@ -68,7 +67,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Quais são as formas de pagamento? Aceitam usado na troca?",
-    a: "Trabalhamos com PIX (melhor condição à vista), débito e parcelamento em até 12x no cartão. Também avaliamos seu PC ou notebook usado como parte do pagamento na bancada.",
+    a: "No PIX você ganha 12% de desconto à vista. No crédito à vista (1x) são 10% de desconto, com desconto progressivo até 9x e parcelamento em até 10x sem juros no cartão. Também avaliamos seu PC ou notebook usado na troca.",
   },
   {
     q: "Como funciona a garantia e o código CYBER-FPS?",
@@ -128,32 +127,45 @@ export default async function PcGamerPage() {
       <Header />
       <main className="min-h-screen bg-white text-zinc-950 font-sans antialiased">
         {/* ================================================================= */}
-        {/* HERO FOCADO EM CONVERSÃO (GOOGLE ADS & META ADS LOCAL)            */}
+        {/* HERO ENXUTO MOBILE-FIRST (PRIMEIRO PC VISÍVEL RÁPIDO NO CELULAR)  */}
         {/* ================================================================= */}
         <section className="bg-[#09090b] text-white border-b border-zinc-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
               <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 px-3 py-1 border border-zinc-700 bg-zinc-900 font-mono text-[11px] font-bold uppercase tracking-widest text-zinc-200 mb-5">
+                <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-zinc-700 bg-zinc-900 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-zinc-200 mb-3 sm:mb-4">
                   <Gamepad2 className="w-3.5 h-3.5 text-white shrink-0" />
                   <span>BRAGANÇA PAULISTA & REGIÃO · PRONTA-ENTREGA NA LOJA</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white tracking-tight leading-[1.06] mb-4">
+                <h1 className="text-2xl sm:text-4xl lg:text-[46px] font-extrabold text-white tracking-tight leading-[1.08] mb-2.5 sm:mb-3.5">
                   PC Gamer Montado na Loja. Teste Ligado e Leve Hoje.
                 </h1>
 
-                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl mb-6">
-                  Esqueça esperar semanas de frete e correr risco com transporte. Na{" "}
-                  <strong className="text-white">Cyber Informática</strong> você vê o PC ligado na
-                  bancada, personaliza peças na hora e sai jogando com{" "}
-                  <strong className="text-white">garantia física no Centro de Bragança Paulista</strong>.
+                <p className="text-xs sm:text-base text-zinc-300 leading-relaxed max-w-2xl mb-4 sm:mb-5">
+                  Veja o PC ligado na bancada no Centro de Bragança, personalize peças na hora e
+                  ganhe <strong className="text-white">12% OFF no PIX</strong> (ou{" "}
+                  <strong className="text-white">10% OFF em 1x</strong> até{" "}
+                  <strong className="text-white">10x sem juros</strong>) com garantia física.
                 </p>
 
-                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                {/* Faixa Slim Mobile do Código CYBER-FPS (não empurra a vitrine para baixo) */}
+                <div className="lg:hidden mb-4 border border-zinc-700 bg-zinc-900/90 px-3 py-2.5 flex items-center justify-between gap-2 text-[11px]">
+                  <div className="flex items-center gap-1.5 text-zinc-200 min-w-0">
+                    <Sparkles className="w-3.5 h-3.5 text-white shrink-0" />
+                    <span className="truncate">
+                      Código <strong className="font-mono text-white">{PCGAMER_PROMO_CODE}</strong>: otimização + 3 jogos grátis
+                    </span>
+                  </div>
+                  <span className="font-mono text-[9px] font-bold uppercase bg-white text-black px-1.5 py-0.5 shrink-0">
+                    GRÁTIS
+                  </span>
+                </div>
+
+                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                   <a
                     href="#setups"
-                    className="bg-white hover:bg-zinc-200 text-black font-mono font-bold uppercase tracking-wider py-3.5 px-6 text-xs flex items-center justify-center gap-2 transition-colors min-h-[48px]"
+                    className="bg-white hover:bg-zinc-200 text-black font-mono font-bold uppercase tracking-wider py-3 px-5 text-xs flex items-center justify-center gap-2 transition-colors min-h-[44px]"
                   >
                     <span>
                       {pcs.length > 0
@@ -170,17 +182,17 @@ export default async function PcGamerPage() {
                     sku="HERO"
                     pcName="Consulta Hero PC Gamer"
                     pagePath="/pcgamer"
-                    className="border border-white bg-zinc-900 hover:bg-zinc-800 text-white font-mono font-bold uppercase tracking-wider py-3.5 px-6 text-xs flex items-center justify-center gap-2 transition-colors min-h-[48px]"
+                    className="border border-white bg-zinc-900 hover:bg-zinc-800 text-white font-mono font-bold uppercase tracking-wider py-3 px-5 text-xs flex items-center justify-center gap-2 transition-colors min-h-[44px]"
                   >
                     <span>Falar no WhatsApp Agora</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </PcGamerWhatsAppButton>
                 </div>
 
-                <div className="mt-7 pt-6 border-t border-zinc-800 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-[11px] text-zinc-300">
+                <div className="hidden sm:grid mt-6 pt-5 border-t border-zinc-800 grid-cols-3 gap-3 font-mono text-[11px] text-zinc-300">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
-                    <span>PIX ou até 12x no Cartão</span>
+                    <span>12% OFF no PIX · 10x s/ juros</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
@@ -188,14 +200,14 @@ export default async function PcGamerPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
-                    <span>Atendemos Bragança, Atibaia e Extrema</span>
+                    <span>Bragança, Atibaia e Extrema</span>
                   </div>
                 </div>
               </div>
 
-              {/* Cartão de Benefício / Código Exclusivo (Trava de Atribuição de Balcão) */}
-              <div className="lg:col-span-4 border-2 border-white bg-zinc-950 p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+              {/* Cartão Desktop do Código Exclusivo CYBER-FPS */}
+              <div className="hidden lg:block lg:col-span-4 border-2 border-white bg-zinc-950 p-5 space-y-3.5">
+                <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-2.5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
                     <Sparkles className="w-3.5 h-3.5" />
                     Bônus da Vitrine Online
@@ -209,23 +221,23 @@ export default async function PcGamerPage() {
                   <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 block mb-1">
                     APRESENTE NO WHATSAPP OU NO BALCÃO
                   </span>
-                  <div className="border border-dashed border-zinc-500 bg-zinc-900 py-3 px-4 text-center font-mono text-2xl font-black tracking-[0.2em] text-white">
+                  <div className="border border-dashed border-zinc-500 bg-zinc-900 py-2.5 px-4 text-center font-mono text-xl font-black tracking-[0.2em] text-white">
                     {PCGAMER_PROMO_CODE}
                   </div>
                 </div>
 
-                <ul className="space-y-2 text-xs text-zinc-300">
+                <ul className="space-y-1.5 text-xs text-zinc-300">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-white shrink-0 mt-0.5" />
-                    <span>Otimização de Windows, drivers e BIOS (XMP/EXPO) inclusa</span>
+                    <span>Otimização Windows, drivers e BIOS (XMP/EXPO)</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-white shrink-0 mt-0.5" />
-                    <span>Instalação gratuita de até 3 jogos para sair jogando no dia</span>
+                    <span>Instalação gratuita de até 3 jogos na entrega</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-white shrink-0 mt-0.5" />
-                    <span>Teste de estresse e FPS ao vivo na entrega da máquina</span>
+                    <span>Teste de estresse e FPS ao vivo na bancada</span>
                   </li>
                 </ul>
               </div>
@@ -236,7 +248,7 @@ export default async function PcGamerPage() {
         {/* ================================================================= */}
         {/* VITRINE PRINCIPAL + PERSONALIZADOR                                */}
         {/* ================================================================= */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
           <PcGamerCatalogClient pcs={pcs} />
         </div>
 
@@ -370,7 +382,6 @@ export default async function PcGamerPage() {
         </section>
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }

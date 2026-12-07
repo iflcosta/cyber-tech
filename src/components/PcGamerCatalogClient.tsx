@@ -173,7 +173,7 @@ export default function PcGamerCatalogClient({ pcs }: { pcs: ShowroomPC[] }) {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Check className="w-3.5 h-3.5 text-zinc-950 shrink-0" />
-              <strong>PIX ou até 12x</strong>
+              <strong>12% OFF PIX · até 10x s/ juros</strong>
             </span>
           </div>
         </div>
@@ -361,7 +361,32 @@ export default function PcGamerCatalogClient({ pcs }: { pcs: ShowroomPC[] }) {
 
                   <div className="p-4 sm:p-6 pt-0 space-y-2.5">
                     <div className="pt-3 border-t border-zinc-200">
-                      {pc.priceCash ? (
+                      {pc.priceCash && pc.pricing ? (
+                        <div className="space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[11px] text-zinc-400 line-through">
+                              De {formatBRL(pc.pricing.listPrice)}
+                            </span>
+                            <span className="font-mono text-[10px] font-bold uppercase bg-zinc-950 text-white px-2 py-0.5">
+                              {pc.pricing.pixDiscountPct}% OFF NO PIX
+                            </span>
+                          </div>
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="text-2xl font-black text-zinc-950 leading-none">
+                              {formatBRL(pc.priceCash)}
+                            </span>
+                            <span className="font-mono text-[10px] uppercase text-zinc-500">
+                              À vista no PIX
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-zinc-700 leading-snug pt-0.5">
+                            <strong className="text-zinc-950">
+                              10x de {formatBRL(pc.pricing.maxInstallmentValue)} sem juros
+                            </strong>{" "}
+                            · ou {formatBRL(pc.pricing.credit1xPrice)} em 1x ({pc.pricing.credit1xDiscountPct}% OFF)
+                          </p>
+                        </div>
+                      ) : pc.priceCash ? (
                         <div className="flex items-baseline justify-between gap-2">
                           <div>
                             <span className="font-mono text-[10px] uppercase text-zinc-500 block">

@@ -1,6 +1,76 @@
 import { createClient } from "@supabase/supabase-js";
 
 export const PCGAMER_PROMO_CODE = "CYBER-FPS";
+export const PIX_DISCOUNT_PCT = 12;
+
+// Desconto progressivo estilo Kabum sobre o preço de tabela (10x sem juros):
+// PIX = 12% OFF | 1x crédito = 10% OFF -> reduzindo gradualmente até 10x sem juros (0% OFF)
+export const CREDIT_DISCOUNT_BY_INSTALLMENT: Readonly<Record<number, number>> = {
+  1: 10,
+  2: 8,
+  3: 7,
+  4: 6,
+  5: 5,
+  6: 4,
+  7: 3,
+  8: 2,
+  9: 1,
+  10: 0,
+};
+
+export interface InstallmentOption {
+  installments: number;
+  discountPct: number;
+  totalPrice: number;
+  installmentValue: number;
+}
+
+export interface KabumPricing {
+  listPrice: number;
+  pixPrice: number;
+  pixDiscountPct: number;
+  credit1xPrice: number;
+  credit1xDiscountPct: number;
+  maxInstallments: number;
+  maxInstallmentValue: number;
+  installments: InstallmentOption[];
+}
+
+function roundBRL(val: number): number {
+  return Math.round(val * 100) / 100;
+}
+
+export function calculateKabumPricing(pricePix: number): KabumPricing {
+  const safePix = Math.max(0, roundBRL(pricePix));
+  const listPrice = roundBRL(safePix / (1 - PIX_DISCOUNT_PCT / 100));
+
+  const installments: InstallmentOption[] = Array.from({ length: 10 }, (_, idx) => {
+    const count = idx + 1;
+    const discountPct = CREDIT_DISCOUNT_BY_INSTALLMENT[count] ?? 0;
+    const totalPrice =
+      discountPct === 0 ? listPrice : roundBRL(listPrice * (1 - discountPct / 100));
+    return {
+      installments: count,
+      discountPct,
+      totalPrice,
+      installmentValue: roundBRL(totalPrice / count),
+    };
+  });
+
+  const oneX = installments[0];
+  const tenX = installments[9];
+
+  return {
+    listPrice,
+    pixPrice: safePix,
+    pixDiscountPct: PIX_DISCOUNT_PCT,
+    credit1xPrice: oneX.totalPrice,
+    credit1xDiscountPct: oneX.discountPct,
+    maxInstallments: 10,
+    maxInstallmentValue: tenX.installmentValue,
+    installments,
+  };
+}
 
 export interface ShowroomPC {
   id: string;
@@ -21,7 +91,9 @@ export interface ShowroomPC {
   runsTags: string[];
   imageUrl: string | null;
   priceCash: number | null;
+  priceList: number | null;
   priceInstallment: string | null;
+  pricing: KabumPricing | null;
   inStockQty: number;
   whatsappOverride: string | null;
   fromErp: boolean;
@@ -104,9 +176,10 @@ export function parseErpStockToShowroom(item: RawStockRow): ShowroomPC {
 
   const extractedPhoto = extractField("Foto", "");
   const unitPrice = item.unit_price ? Number(item.unit_price) : null;
-  const defaultInstallment = unitPrice
-    ? `ou em até 12x de ${formatBRL((unitPrice * 1.12) / 12)} no cartão`
-    : "Consulte condição à vista no PIX ou em até 12x no cartão";
+  const pricing = unitPrice && unitPrice > 0 ? calculateKabumPricing(unitPrice) : null;
+  const defaultInstallment = pricing
+    ? `ou em até 10x de ${formatBRL(pricing.maxInstallmentValue)} sem juros`
+    : "Consulte condição com 12% OFF no PIX ou em até 10x sem juros";
 
   const sku = (item.internal_sku || "").trim() || `CYB-${item.id.slice(0, 6).toUpperCase()}`;
   const slug = slugifySku(item.internal_sku || `${item.name || "pc"}-${item.id.slice(0, 6)}`);
@@ -137,7 +210,9 @@ export function parseErpStockToShowroom(item: RawStockRow): ShowroomPC {
     runsTags,
     imageUrl: extractedPhoto || item.image_url || null,
     priceCash: unitPrice,
+    priceList: pricing ? pricing.listPrice : null,
     priceInstallment: extractField("Parcelamento", defaultInstallment),
+    pricing,
     inStockQty: Math.max(0, stockQty),
     whatsappOverride,
     fromErp: true,

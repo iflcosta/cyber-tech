@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, ChevronUp, Copy, CreditCard, Sparkles } from "lucide-react";
 import { brand } from "@/lib/brand";
 import {
   PCGAMER_PROMO_CODE,
@@ -22,6 +22,7 @@ const QUICK_UPGRADES = [
 
 export default function PcGamerDetailClient({ pc }: { pc: ShowroomPC }) {
   const [selectedUpgrades, setSelectedUpgrades] = useState<string[]>([]);
+  const [showInstallments, setShowInstallments] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const toggleUpgrade = (label: string) => {
@@ -57,9 +58,80 @@ export default function PcGamerDetailClient({ pc }: { pc: ShowroomPC }) {
         <span className="font-mono text-xs font-bold text-zinc-500">CÓD. {pc.sku}</span>
       </div>
 
-      {/* Preço */}
-      <div>
-        {pc.priceCash ? (
+      {/* Preço estilo Kabum: 12% OFF no PIX + desconto progressivo de 10% (1x) até 10x sem juros */}
+      <div className="space-y-3">
+        {pc.priceCash && pc.pricing ? (
+          <>
+            <div className="space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs text-zinc-400 line-through">
+                  De {formatBRL(pc.pricing.listPrice)}
+                </span>
+                <span className="font-mono text-[10px] font-bold uppercase bg-zinc-950 text-white px-2 py-0.5">
+                  {pc.pricing.pixDiscountPct}% OFF NO PIX
+                </span>
+              </div>
+              <div className="text-3xl sm:text-4xl font-black text-zinc-950 tracking-tight leading-none">
+                {formatBRL(pc.priceCash)}
+              </div>
+              <p className="font-mono text-[11px] text-zinc-600">
+                À vista no PIX (12% de desconto)
+              </p>
+            </div>
+
+            <div className="border border-zinc-300 bg-zinc-50 p-3 space-y-1.5 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-zinc-600">No cartão 1x (10% OFF):</span>
+                <strong className="font-mono text-zinc-950">
+                  {formatBRL(pc.pricing.credit1xPrice)}
+                </strong>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-zinc-600">Em até 10x sem juros:</span>
+                <strong className="font-mono text-zinc-950">
+                  10x de {formatBRL(pc.pricing.maxInstallmentValue)}
+                </strong>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowInstallments((prev) => !prev)}
+              className="w-full flex items-center justify-between gap-2 px-3 py-2 border border-zinc-300 hover:border-zinc-900 bg-white font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-800 transition-colors cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <CreditCard className="w-3.5 h-3.5 shrink-0" />
+                <span>Ver parcelas de 1x a 10x (desconto progressivo)</span>
+              </span>
+              {showInstallments ? (
+                <ChevronUp className="w-4 h-4 shrink-0" />
+              ) : (
+                <ChevronDown className="w-4 h-4 shrink-0" />
+              )}
+            </button>
+
+            {showInstallments && (
+              <div className="border border-zinc-300 divide-y divide-zinc-200 text-xs font-mono bg-white">
+                {pc.pricing.installments.map((opt) => (
+                  <div
+                    key={opt.installments}
+                    className="px-3 py-2 flex items-center justify-between gap-2"
+                  >
+                    <span className="font-bold text-zinc-950">
+                      {opt.installments}x de {formatBRL(opt.installmentValue)}
+                    </span>
+                    <span className="text-[11px] text-zinc-600 text-right">
+                      {formatBRL(opt.totalPrice)}{" "}
+                      <strong className="text-zinc-950">
+                        {opt.discountPct > 0 ? `(${opt.discountPct}% OFF)` : "(sem juros)"}
+                      </strong>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        ) : pc.priceCash ? (
           <>
             <span className="font-mono text-[11px] font-bold uppercase text-zinc-500 block">
               Valor à Vista no PIX

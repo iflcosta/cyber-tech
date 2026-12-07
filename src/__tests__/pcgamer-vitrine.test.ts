@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   PCGAMER_PROMO_CODE,
   buildPcGamerWhatsAppMessage,
+  calculateKabumPricing,
   parseErpStockToShowroom,
   sanitizePhone,
   slugifySku,
@@ -71,5 +72,28 @@ describe("Vitrine /pcgamer & Atribuição de Leads", () => {
     expect(msg).toContain("cyberinformatica.tech/pcgamer/cyb-01");
     expect(msg).toContain("Subir para 32GB RAM");
     expect(msg).toContain(PCGAMER_PROMO_CODE);
+  });
+
+  it("calcula precificação estilo Kabum (12% OFF PIX, 10% OFF 1x reduzindo até 10x sem juros)", () => {
+    const pricing = calculateKabumPricing(3520);
+
+    // 3520 / 0.88 = 4000 exatos de tabela (10x sem juros)
+    expect(pricing.listPrice).toBe(4000);
+    expect(pricing.pixPrice).toBe(3520);
+    expect(pricing.pixDiscountPct).toBe(12);
+    expect(pricing.credit1xDiscountPct).toBe(10);
+    expect(pricing.credit1xPrice).toBe(3600);
+    expect(pricing.maxInstallments).toBe(10);
+    expect(pricing.maxInstallmentValue).toBe(400);
+    expect(pricing.installments).toHaveLength(10);
+
+    // Verifica queda estritamente gradual de desconto de 1x (10%) até 10x (0%)
+    for (let i = 1; i < pricing.installments.length; i++) {
+      expect(pricing.installments[i].discountPct).toBeLessThan(
+        pricing.installments[i - 1].discountPct
+      );
+    }
+    expect(pricing.installments[9].discountPct).toBe(0);
+    expect(pricing.installments[9].totalPrice).toBe(4000);
   });
 });
