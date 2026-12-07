@@ -77,6 +77,12 @@ export function DesktopNav({
       directHref: '/admin/os',
     },
     {
+      id: 'pcgamer',
+      label: 'PC Gamer',
+      icon: '🎮',
+      directHref: '/admin/pcgamer',
+    },
+    {
       id: 'balcao',
       label: 'Balcão & Vendas',
       icon: '⚡',

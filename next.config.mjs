@@ -98,14 +98,33 @@ const nextConfig = {
         ],
       },
       {
-        // HTML publico (NÃO /admin, /api, /_next): cache no edge (5min) + SWR (24h)
+        // HTML publico (NÃO /admin, /api, /_next, /pcgamer): cache no edge (5min) + SWR (24h)
         // - Visita em <5min: serve do edge (instant)
         // - Visita em 5min-24h: serve do edge (stale) + atualiza em background
-        source: '/((?!admin|api|_next).*)',
+        source: '/((?!admin|api|_next|pcgamer).*)',
         headers: [
           {
             key: 'Cache-Control',
             value: 'public, s-maxage=300, stale-while-revalidate=86400',
+          },
+        ],
+      },
+      {
+        // /pcgamer e /pcgamer/[sku]: estoque ao vivo — sem cache longo para refletir vendas na hora
+        source: '/pcgamer',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, s-maxage=15, stale-while-revalidate=30',
+          },
+        ],
+      },
+      {
+        source: '/pcgamer/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, s-maxage=15, stale-while-revalidate=30',
           },
         ],
       },

@@ -56,6 +56,7 @@ export function MobileNav({
       title: 'OPERACIONAL',
       items: [
         { href: '/admin/dashboard', label: 'Dashboard Geral', icon: '📊' },
+        { href: '/admin/pcgamer', label: 'PC Gamer (Parceria & Vitrine)', icon: '🎮' },
         { href: '/admin/os', label: 'Bancada de OS', icon: '🔧' },
         { href: '/admin/vender', label: 'PDV / Nova Venda', icon: '⚡' },
         { href: '/admin/vendas', label: 'Histórico de Vendas', icon: '🛍️' },

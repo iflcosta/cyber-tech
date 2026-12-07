@@ -4,9 +4,16 @@ import {
   buildPcGamerWhatsAppMessage,
   calculateKabumPricing,
   parseErpStockToShowroom,
+  parsePublicPcBuildToShowroom,
   sanitizePhone,
   slugifySku,
 } from "@/lib/showroom";
+import {
+  buildMarketplaceAdCopy,
+  computeBuildFinancials,
+  generateNextPcSku,
+  sumPartsCost,
+} from "@/lib/pcBuilds";
 
 describe("Vitrine /pcgamer & Atribuição de Leads", () => {
   it("normaliza SKUs e nomes para slug limpo de campanha", () => {
@@ -95,5 +102,86 @@ describe("Vitrine /pcgamer & Atribuição de Leads", () => {
     }
     expect(pricing.installments[9].discountPct).toBe(0);
     expect(pricing.installments[9].totalPrice).toBe(4000);
+  });
+
+  it("calcula financeiro da parceria (20% lucro bruto e 5% PIX), gera próximo SKU e monta anúncio Marketplace", () => {
+    const cost = sumPartsCost(
+      [
+        { slot: "cpu", label: "CPU", name: "Ryzen 5 5600", cost: 750, bought: true, in_crate: true },
+        { slot: "gpu", label: "GPU", name: "RTX 4060 8GB", cost: 1850, bought: true, in_crate: true },
+      ],
+      100
+    );
+    expect(cost).toBe(2700);
+
+    const profitModel = computeBuildFinancials({
+      totalCost: 3250,
+      pricePix: 4390,
+      commissionMode: "profit_pct",
+      commissionRate: 20,
+    });
+    expect(profitModel.grossProfit).toBe(1140);
+    expect(profitModel.commissionAmount).toBe(228);
+    expect(profitModel.storeNetProfit).toBe(912);
+
+    const pixModel = computeBuildFinancials({
+      totalCost: 3250,
+      pricePix: 4000,
+      commissionMode: "pix_pct",
+      commissionRate: 5,
+    });
+    expect(pixModel.commissionAmount).toBe(200);
+
+    expect(generateNextPcSku(["CY-PC-001", "CY-PC-004"])).toBe("CY-PC-005");
+
+    const parsed = parsePublicPcBuildToShowroom({
+      id: "uuid-1",
+      sku: "CY-PC-005",
+      slug: "cy-pc-005",
+      status: "published",
+      tier: "gamer",
+      title: "PC Gamer Apex",
+      subtitle: "Pronto na bancada",
+      cpu_spec: "Ryzen 5 5600",
+      gpu_spec: "RTX 4060 8GB",
+      motherboard_spec: "B550M",
+      ram_spec: "16GB DDR4",
+      storage_spec: "1TB NVMe",
+      psu_spec: "Fonte 650W 80 Plus",
+      case_spec: "Aquário Vidro",
+      cooler_spec: "Air Cooler ARGB",
+      fps_summary: "CS2 280+ FPS",
+      runs_tags: ["CS2", "Valorant"],
+      photos: ["https://cdn.example/1.webp", "https://cdn.example/2.webp"],
+      price_pix: 4400,
+      whatsapp_override: null,
+    });
+    expect(parsed.photos).toHaveLength(2);
+    expect(parsed.psu).toBe("Fonte 650W 80 Plus");
+    expect(parsed.caseName).toBe("Aquário Vidro");
+    expect(parsed.psuCase).toBe("Fonte 650W 80 Plus + Aquário Vidro");
+
+    const ad = buildMarketplaceAdCopy(
+      {
+        title: "PC Gamer Apex",
+        sku: "CY-PC-005",
+        slug: "cy-pc-005",
+        cpu_spec: "Ryzen 5 5600",
+        gpu_spec: "RTX 4060 8GB",
+        motherboard_spec: "B550M",
+        ram_spec: "16GB DDR4",
+        storage_spec: "1TB NVMe",
+        psu_spec: "Fonte 650W 80 Plus",
+        case_spec: "Aquário Vidro",
+        cooler_spec: "Air Cooler ARGB",
+        fps_summary: "CS2 280+ FPS",
+        runs_tags: ["CS2", "Valorant"],
+        price_pix: 4400,
+      },
+      "marketplace"
+    );
+    expect(ad).toContain("CYBER-FPS");
+    expect(ad).toContain("10x de");
+    expect(ad).not.toContain("http");
   });
 });

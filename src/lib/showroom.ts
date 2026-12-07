@@ -86,10 +86,14 @@ export interface ShowroomPC {
   ram: string;
   storage: string;
   motherboard: string | null;
+  psu: string | null;
+  caseName: string | null;
+  cooler: string | null;
   psuCase: string;
   fpsSummary: string | null;
   runsTags: string[];
   imageUrl: string | null;
+  photos: string[];
   priceCash: number | null;
   priceList: number | null;
   priceInstallment: string | null;
@@ -111,6 +115,29 @@ export interface RawStockRow {
   active?: boolean | null;
   notes?: string | null;
   image_url?: string | null;
+}
+
+export interface PublicPcBuildRow {
+  id: string;
+  sku: string;
+  slug: string;
+  status: string;
+  tier: string;
+  title: string;
+  subtitle: string | null;
+  cpu_spec: string | null;
+  gpu_spec: string | null;
+  motherboard_spec: string | null;
+  ram_spec: string | null;
+  storage_spec: string | null;
+  psu_spec: string | null;
+  case_spec: string | null;
+  cooler_spec: string | null;
+  fps_summary: string | null;
+  runs_tags: string[] | null;
+  photos: string[] | null;
+  price_pix: number | string | null;
+  whatsapp_override: string | null;
 }
 
 export function slugifySku(raw: string): string {
@@ -135,6 +162,82 @@ export function formatBRL(val: number): string {
   return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+function getTierMeta(tierRaw: string): {
+  tier: "gamer" | "workstation" | "office";
+  tierLabel: string;
+  defaultRuns: string[];
+} {
+  if (tierRaw === "office") {
+    return {
+      tier: "office",
+      tierLabel: "LINHA OFFICE & ESTUDO",
+      defaultRuns: ["Sistemas Comerciais", "Pacote Office", "Contabilidade", "Estudos", "2 Monitores"],
+    };
+  }
+  if (tierRaw === "workstation") {
+    return {
+      tier: "workstation",
+      tierLabel: "WORKSTATION & PROJETOS",
+      defaultRuns: ["AutoCAD", "Revit", "SketchUp", "Lumion", "Premiere Pro", "Render 3D"],
+    };
+  }
+  return {
+    tier: "gamer",
+    tierLabel: "PC GAMER PRONTA-ENTREGA",
+    defaultRuns: ["CS2", "Valorant", "Warzone", "GTA V / FiveM", "Fortnite"],
+  };
+}
+
+export function parsePublicPcBuildToShowroom(row: PublicPcBuildRow): ShowroomPC {
+  const { tier, tierLabel, defaultRuns } = getTierMeta(row.tier);
+  const pricePix = row.price_pix ? Number(row.price_pix) : null;
+  const pricing = pricePix && pricePix > 0 ? calculateKabumPricing(pricePix) : null;
+  const photos = Array.isArray(row.photos) ? row.photos.filter(Boolean) : [];
+  const psu = row.psu_spec?.trim() || null;
+  const caseName = row.case_spec?.trim() || null;
+  const cooler = row.cooler_spec?.trim() || null;
+  const psuCase =
+    [psu, caseName].filter(Boolean).join(" + ") ||
+    "Fonte 80 Plus Certificada + Gabinete Ventilado";
+  const isPublished = row.status === "published";
+
+  return {
+    id: row.id,
+    sku: row.sku,
+    slug: row.slug || slugifySku(row.sku),
+    tier,
+    tierLabel,
+    badge: isPublished ? "DISPONÍVEL NA BANCADA" : "VENDIDO",
+    name: row.title,
+    subtitle:
+      row.subtitle?.trim() ||
+      "Máquina montada, testada na bancada e pronta para retirada hoje na loja física.",
+    cpu: row.cpu_spec?.trim() || "Processador AMD Ryzen / Intel Core",
+    gpu: row.gpu_spec?.trim() || "Consulte configuração gráfica",
+    ram: row.ram_spec?.trim() || "16GB / 32GB Dual-Channel",
+    storage: row.storage_spec?.trim() || "SSD NVMe M.2 Alta Velocidade",
+    motherboard: row.motherboard_spec?.trim() || null,
+    psu,
+    caseName,
+    cooler,
+    psuCase,
+    fpsSummary: row.fps_summary?.trim() || null,
+    runsTags:
+      Array.isArray(row.runs_tags) && row.runs_tags.length > 0 ? row.runs_tags : defaultRuns,
+    imageUrl: photos[0] || null,
+    photos,
+    priceCash: pricePix,
+    priceList: pricing ? pricing.listPrice : null,
+    priceInstallment: pricing
+      ? `ou em até 10x de ${formatBRL(pricing.maxInstallmentValue)} sem juros`
+      : "Consulte condição com 12% OFF no PIX ou em até 10x sem juros",
+    pricing,
+    inStockQty: isPublished ? 1 : 0,
+    whatsappOverride: sanitizePhone(row.whatsapp_override),
+    fromErp: true,
+  };
+}
+
 export function parseErpStockToShowroom(item: RawStockRow): ShowroomPC {
   const rawNotes = String(item.notes || "");
   const extractField = (key: string, fallback: string) => {
@@ -144,27 +247,21 @@ export function parseErpStockToShowroom(item: RawStockRow): ShowroomPC {
   };
 
   const nameLower = `${item.name || ""} ${item.model || ""} ${rawNotes}`.toLowerCase();
-  let tier: "gamer" | "workstation" | "office" = "gamer";
-  let tierLabel = "PC GAMER PRONTA-ENTREGA";
-  let defaultRuns = ["CS2", "Valorant", "Warzone", "GTA V / FiveM", "Fortnite"];
-
+  let tierKey = "gamer";
   if (
     nameLower.includes("office") ||
     nameLower.includes("escrit") ||
     nameLower.includes("estudo")
   ) {
-    tier = "office";
-    tierLabel = "LINHA OFFICE & ESTUDO";
-    defaultRuns = ["Sistemas Comerciais", "Pacote Office", "Contabilidade", "Estudos", "2 Monitores"];
+    tierKey = "office";
   } else if (
     nameLower.includes("workstation") ||
     nameLower.includes("render") ||
     nameLower.includes("arquitetura")
   ) {
-    tier = "workstation";
-    tierLabel = "WORKSTATION & PROJETOS";
-    defaultRuns = ["AutoCAD", "Revit", "SketchUp", "Lumion", "Premiere Pro", "Render 3D"];
+    tierKey = "workstation";
   }
+  const { tier, tierLabel, defaultRuns } = getTierMeta(tierKey);
 
   const rawRuns = extractField("Roda", "");
   const runsTags = rawRuns
@@ -175,6 +272,7 @@ export function parseErpStockToShowroom(item: RawStockRow): ShowroomPC {
     : defaultRuns;
 
   const extractedPhoto = extractField("Foto", "");
+  const coverPhoto = extractedPhoto || item.image_url || null;
   const unitPrice = item.unit_price ? Number(item.unit_price) : null;
   const pricing = unitPrice && unitPrice > 0 ? calculateKabumPricing(unitPrice) : null;
   const defaultInstallment = pricing
@@ -184,6 +282,12 @@ export function parseErpStockToShowroom(item: RawStockRow): ShowroomPC {
   const sku = (item.internal_sku || "").trim() || `CYB-${item.id.slice(0, 6).toUpperCase()}`;
   const slug = slugifySku(item.internal_sku || `${item.name || "pc"}-${item.id.slice(0, 6)}`);
   const motherboard = extractField("Placa-mãe", extractField("Placa-mae", "")) || null;
+  const psu = extractField("Fonte", "") || null;
+  const caseName = extractField("Gabinete", "") || null;
+  const cooler = extractField("Cooler", "") || null;
+  const psuCase =
+    [psu, caseName].filter(Boolean).join(" + ") ||
+    "Fonte 80 Plus Certificada + Gabinete Ventilado";
   const fpsSummary = extractField("FPS", "") || null;
   const whatsappOverride = sanitizePhone(extractField("WhatsApp", ""));
   const stockQty = Number(item.current_stock || 0);
@@ -200,15 +304,28 @@ export function parseErpStockToShowroom(item: RawStockRow): ShowroomPC {
       "Resumo",
       item.model || "Máquina montada, testada em bancada e pronta para retirada na loja física."
     ),
-    cpu: extractField("CPU", extractField("Processador", item.brand || "Processador AMD Ryzen / Intel Core")),
-    gpu: extractField("GPU", extractField("Placa de Vídeo", extractField("Placa de Video", "Consulte configuração gráfica"))),
-    ram: extractField("RAM", extractField("Memória", extractField("Memoria", "16GB / 32GB Dual-Channel"))),
+    cpu: extractField(
+      "CPU",
+      extractField("Processador", item.brand || "Processador AMD Ryzen / Intel Core")
+    ),
+    gpu: extractField(
+      "GPU",
+      extractField("Placa de Vídeo", extractField("Placa de Video", "Consulte configuração gráfica"))
+    ),
+    ram: extractField(
+      "RAM",
+      extractField("Memória", extractField("Memoria", "16GB / 32GB Dual-Channel"))
+    ),
     storage: extractField("SSD", extractField("Armazenamento", "SSD NVMe M.2 Alta Velocidade")),
     motherboard,
-    psuCase: extractField("Gabinete", extractField("Fonte", "Fonte 80 Plus Certificada + Gabinete Ventilado")),
+    psu,
+    caseName,
+    cooler,
+    psuCase,
     fpsSummary,
     runsTags,
-    imageUrl: extractedPhoto || item.image_url || null,
+    imageUrl: coverPhoto,
+    photos: coverPhoto ? [coverPhoto] : [],
     priceCash: unitPrice,
     priceList: pricing ? pricing.listPrice : null,
     priceInstallment: extractField("Parcelamento", defaultInstallment),
@@ -238,7 +355,7 @@ export function buildPcGamerWhatsAppMessage(params: {
       `• SSD: ${params.pc.storage}`,
     ];
     if (params.pc.priceCash) {
-      lines.push(`• Valor PIX: ${formatBRL(params.pc.priceCash)}`);
+      lines.push(`• Valor PIX (12% OFF): ${formatBRL(params.pc.priceCash)}`);
     }
     if (params.upgrades && params.upgrades.length > 0) {
       lines.push(`• Gostaria de cotar também: ${params.upgrades.join(", ")}`);
@@ -281,12 +398,23 @@ function getSupabaseServerClient() {
 
 export async function getShowroomPCs(options?: { includeOutOfStock?: boolean }): Promise<{
   pcs: ShowroomPC[];
-  source: "erp_live" | "erp_empty";
+  source: "pc_builds_live" | "erp_live" | "erp_empty";
 }> {
   try {
     const supabase = getSupabaseServerClient();
     if (!supabase) return { pcs: [], source: "erp_empty" };
 
+    // 1. Fonte primária: tabela isolada pc_builds via RPC pública segura (sem expor custos/seriais)
+    const { data: buildRows, error: buildErr } = await supabase.rpc("get_public_pc_builds");
+    if (!buildErr && Array.isArray(buildRows) && buildRows.length > 0) {
+      const parsed = (buildRows as PublicPcBuildRow[]).map(parsePublicPcBuildToShowroom);
+      const filtered = options?.includeOutOfStock
+        ? parsed
+        : parsed.filter((p) => p.inStockQty > 0);
+      return { pcs: filtered, source: "pc_builds_live" };
+    }
+
+    // 2. Fallback legado: stock_items (caso ainda existam PCs cadastrados no estoque antigo)
     let query = supabase
       .from("stock_items")
       .select("*")
@@ -308,7 +436,7 @@ export async function getShowroomPCs(options?: { includeOutOfStock?: boolean }):
       return { pcs: erpPcs, source: "erp_live" };
     }
   } catch (err) {
-    console.warn("Aviso ao consultar showroom/pcgamer no ERP:", err);
+    console.warn("Aviso ao consultar showroom/pcgamer:", err);
   }
 
   return { pcs: [], source: "erp_empty" };

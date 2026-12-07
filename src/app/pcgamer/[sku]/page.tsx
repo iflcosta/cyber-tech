@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, Gamepad2, ShieldCheck } from "lu
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PcGamerDetailClient from "@/components/PcGamerDetailClient";
+import PcGamerGalleryClient from "@/components/PcGamerGalleryClient";
 import PcGamerWhatsAppButton from "@/components/PcGamerWhatsAppButton";
 import { brand } from "@/lib/brand";
 import {
@@ -59,7 +60,7 @@ export default async function PcGamerSetupPage({ params }: PageProps) {
     getShowroomPCs(),
   ]);
 
-  if (!pc) {
+  if (!pc || pc.inStockQty <= 0) {
     const fallbackMessage = buildPcGamerWhatsAppMessage({
       customNote: `Vim pelo link /pcgamer/${sku}. Quero saber quais setups equivalentes estão disponíveis hoje na loja.`,
       pagePath: `/pcgamer/${sku}`,
@@ -123,10 +124,13 @@ export default async function PcGamerSetupPage({ params }: PageProps) {
   const specRows = [
     { label: "PROCESSADOR (CPU)", value: pc.cpu },
     { label: "PLACA DE VÍDEO (GPU)", value: pc.gpu },
+    ...(pc.motherboard ? [{ label: "PLACA-MÃE", value: pc.motherboard }] : []),
     { label: "MEMÓRIA RAM", value: pc.ram },
     { label: "ARMAZENAMENTO (SSD)", value: pc.storage },
-    ...(pc.motherboard ? [{ label: "PLACA-MÃE", value: pc.motherboard }] : []),
-    { label: "FONTE & GABINETE", value: pc.psuCase },
+    ...(pc.psu ? [{ label: "FONTE", value: pc.psu }] : []),
+    ...(pc.caseName ? [{ label: "GABINETE", value: pc.caseName }] : []),
+    ...(!pc.psu && !pc.caseName ? [{ label: "FONTE & GABINETE", value: pc.psuCase }] : []),
+    ...(pc.cooler ? [{ label: "REFRIGERAÇÃO / COOLER", value: pc.cooler }] : []),
   ];
 
   return (
@@ -165,15 +169,8 @@ export default async function PcGamerSetupPage({ params }: PageProps) {
                 <p className="text-sm text-zinc-600 leading-relaxed">{pc.subtitle}</p>
               </div>
 
-              {pc.imageUrl && (
-                <div className="border-2 border-zinc-950 bg-zinc-950 overflow-hidden aspect-[16/10]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={pc.imageUrl}
-                    alt={`${pc.name} — ${pc.cpu} + ${pc.gpu}`}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+              {pc.photos.length > 0 && (
+                <PcGamerGalleryClient photos={pc.photos} title={pc.name} />
               )}
 
               {/* Ficha Técnica Completa */}
