@@ -75,11 +75,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#pc-builder" className="text-zinc-300 hover:text-white transition-colors">
-                  PC Builder (Montar Sob Medida)
-                </Link>
-              </li>
-              <li>
                 <Link href="/#servicos" className="text-zinc-300 hover:text-white transition-colors">
                   Manutenção PC & Notebook (1º Andar)
                 </Link>

@@ -49,10 +49,10 @@ export default function Hero() {
 
               <div className="grid grid-cols-2 sm:flex gap-2.5 sm:gap-3">
                 <a
-                  href="#pc-builder"
+                  href="#servicos"
                   className="border border-white bg-zinc-900 hover:bg-zinc-800 text-white font-mono font-bold uppercase tracking-wider py-3.5 px-3 sm:px-6 text-xs flex items-center justify-center gap-1.5 sm:gap-2 transition-colors min-h-[46px]"
                 >
-                  <span>Montar PC</span>
+                  <span>Serviços</span>
                   <ArrowDown className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
                 </a>
 

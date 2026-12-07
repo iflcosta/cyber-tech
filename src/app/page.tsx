@@ -3,7 +3,6 @@ import { ArrowUpRight, ArrowRight, Phone } from "lucide-react";
 
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import PCBuilderSection from "@/components/PCBuilderSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
@@ -19,22 +18,15 @@ export default function Home() {
         {/* ========================================================================= */}
         <Hero />
 
-        {/* Showroom da home desativado — vitrine dedicada agora em /pcgamer */}
-
         {/* ========================================================================= */}
-        {/* SEÇÃO 01 — PC BUILDER EM CONSOLE DE 4 ABAS COMPACTAS                      */}
-        {/* ========================================================================= */}
-        <PCBuilderSection />
-
-        {/* ========================================================================= */}
-        {/* SEÇÃO 02 UNIFICADA — SERVIÇOS, EQUIPE & OPERAÇÃO FÍSICA EM 2 ANDARES      */}
+        {/* SEÇÃO 01 UNIFICADA — SERVIÇOS, EQUIPE & OPERAÇÃO FÍSICA EM 2 ANDARES      */}
         {/* ========================================================================= */}
         <section id="servicos" className="py-12 sm:py-20 bg-zinc-100 border-b border-zinc-300">
           <div id="estrutura" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 sm:pb-8 border-b-2 border-zinc-950 mb-6 sm:mb-8">
               <div>
                 <div className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-zinc-500 mb-1.5 sm:mb-2">
-                  02 // ESTRUTURA FÍSICA DE 2 ANDARES & SERVIÇOS ESPECIALIZADOS
+                  01 // ESTRUTURA FÍSICA DE 2 ANDARES & SERVIÇOS ESPECIALIZADOS
                 </div>
                 <h2 className="text-2xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">
                   Dois Pisos de Operação. Um Canal Direto para Cada Demanda.
@@ -281,7 +273,7 @@ export default function Home() {
               <div className="p-4 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
                 <div className="lg:col-span-7 space-y-3">
                   <div className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-zinc-500">
-                    03 // LOJA FÍSICA HÁ 10 ANOS NO CENTRO DE BRAGANÇA PAULISTA
+                    02 // LOJA FÍSICA HÁ 10 ANOS NO CENTRO DE BRAGANÇA PAULISTA
                   </div>
                   <h2 className="text-2xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">
                     Rua Coronel Teófilo Leme, 967 — Centro

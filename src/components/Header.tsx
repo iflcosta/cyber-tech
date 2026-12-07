@@ -9,7 +9,6 @@ import CyberLogo from "./CyberLogo";
 import TrackedWhatsAppLink from "./TrackedWhatsAppLink";
 
 const NAV_ITEMS = [
-  { href: "/#pc-builder", label: "PC Builder", mobileLabel: "PC Builder (Monte seu PC)", sectionId: "pc-builder" },
   { href: "/#servicos", label: "PC & Notebook", mobileLabel: "Manutenção PC & Notebook (1º Andar)", sectionId: "servicos" },
   { href: "/#celulares", label: "Celulares", mobileLabel: "Manutenção de Celulares (2º Andar)", sectionId: "celulares" },
   { href: "/suporte-ti", label: "Suporte TI", mobileLabel: "Suporte em TI para Empresas", sectionId: "suporte-ti" },

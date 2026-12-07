@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -369,12 +368,12 @@ export default async function PcGamerPage() {
                     <span>Ligar no Fixo ({brand.landlineFormatted})</span>
                   </a>
 
-                  <Link
-                    href="/#pc-builder"
+                  <a
+                    href="#personalizar"
                     className="block text-center font-mono text-[11px] font-bold uppercase underline underline-offset-4 text-zinc-700 hover:text-zinc-950 pt-1"
                   >
-                    Ou montar configuração do zero no PC Builder →
-                  </Link>
+                    Ou personalizar peças sob medida nesta página ↑
+                  </a>
                 </div>
               </div>
             </div>
